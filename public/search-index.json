@@ -2,7 +2,7 @@
 	{
 		"type": "page",
 		"title": "Home",
-		"excerpt": "AI engineer shipping production systems end to end: Icarus, a multi-tenant platform with Real Estate and Logistics packages, WhatsApp Cloud API chatbots and an AWS lakehouse, built by directing AI coding agents.",
+		"excerpt": "Applied AI engineer shipping production systems end to end: Icarus, a multi-tenant platform with Real Estate and Logistics packages, WhatsApp Cloud API chatbots and an AWS lakehouse, built by directing AI coding agents.",
 		"url": "/",
 		"tags": []
 	},
@@ -16,7 +16,7 @@
 	{
 		"type": "page",
 		"title": "About",
-		"excerpt": "I am an AI engineer based in Dubai. The part of AI work I care most about happens after the demo: getting data in reliably, keeping access tight, and making every answer traceable to a real record.\n In most of my roles I have been the only engineer, or one of two. That taught me to build quickly, test deeply and think a decision through, backed by research, before committing to it.\n At La Capitale Real Estate I built the company's lakehouse and governed dashboards, and shipped WhatsApp chatbots to production. In 2026 I co-founded Icarus and built a multi-tenant platform with industry packages for UAE brokerages and for logistics firms, by directing AI coding agents under strict rules and review.",
+		"excerpt": "I am an applied AI engineer based in Dubai. The part of AI work I care most about happens after the demo: getting data in reliably, keeping access tight, and making every answer traceable to a real record.\n In most of my roles I have been the only engineer, or one of two. That taught me to build quickly, test deeply and think a decision through, backed by research, before committing to it.\n At La Capitale Real Estate I built the company's lakehouse and governed dashboards, and shipped WhatsApp chatbots to production. In 2026 I co-founded Icarus and built a multi-tenant platform with industry packages for UAE brokerages and for logistics firms, by directing AI coding agents under strict rules and review.",
 		"url": "/about/",
 		"tags": []
 	},

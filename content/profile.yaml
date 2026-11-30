@@ -2,9 +2,9 @@ version: 1
 updated: "2026-11-28"
 profile:
   name: "Aditya Ganesh"
-  title: "AI Engineer"
+  title: "Applied AI Engineer"
   summary: >
-    AI engineer shipping production systems end to end: Icarus, a multi-tenant platform with Real Estate
+    Applied AI engineer shipping production systems end to end: Icarus, a multi-tenant platform with Real Estate
     and Logistics packages, WhatsApp Cloud API chatbots and an AWS lakehouse, built by directing AI coding agents.
   location: "Dubai, UAE"
   visa_status: "UAE Residence"
@@ -40,7 +40,7 @@ profile:
       href: "/case-studies/icarus-platform/#what-was-built"
   about:
     - >
-      I am an AI engineer based in Dubai. The part of AI work I care most about happens after the demo:
+      I am an applied AI engineer based in Dubai. The part of AI work I care most about happens after the demo:
       getting data in reliably, keeping access tight, and making every answer traceable to a real record.
     - >
       In most of my roles I have been the only engineer, or one of two. That taught me to build quickly,
@@ -70,7 +70,7 @@ education:
     highlights: []
 
 skills:
-  languages: ["TypeScript", "Python", "SQL", "Bash", "PowerShell"]
+  languages: ["Python", "TypeScript", "SQL", "R", "C++", "Rust", "Bash", "PowerShell"]
   applied_ml:
     [
       "RAG",
@@ -102,6 +102,7 @@ skills:
       "Amazon S3",
       "AWS Glue",
       "Amazon Athena",
+      "PyAthena",
       "Amazon RDS and Aurora (PostgreSQL)",
       "Amazon SQS",
       "PySpark",
@@ -115,6 +116,7 @@ skills:
       "GitHub Actions (CI/CD)",
       "Vercel",
       "Amazon ECS",
+      "Amazon EKS",
       "Kubernetes (Helm)",
       "Redis",
       "Celery",
@@ -233,13 +235,13 @@ site_preferences:
 
 seo_defaults:
   title_template: "%s - Aditya Ganesh"
-  description: "Aditya Ganesh, AI engineer in Dubai. A multi-tenant platform for real estate and logistics, WhatsApp assistants in production and an AWS lakehouse, with case studies."
+  description: "Aditya Ganesh, applied AI engineer in Dubai. A multi-tenant platform for real estate and logistics, WhatsApp assistants in production and an AWS lakehouse, with case studies."
 
 schema_org:
   person:
     "@type": "Person"
     name: "Aditya Ganesh"
-    jobTitle: "AI Engineer"
+    jobTitle: "Applied AI Engineer"
     email: "mailto:adigannat@gmail.com"
     url: "https://adigannat.com"
     sameAs:

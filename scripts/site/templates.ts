@@ -309,7 +309,7 @@ function cta(profile: Profile): string {
 	return `      <section class="cta on-ink" aria-labelledby="cta-title">
         <div class="container cta__inner">
           <div>
-            <h2 class="cta__title" id="cta-title">Hiring an AI engineer?</h2>
+            <h2 class="cta__title" id="cta-title">Hiring an applied AI engineer?</h2>
             <p class="cta__body">I am based in Dubai on a UAE residence visa and ${escapeHtml(lowerFirst(profile.profile.availability))}. I am glad to walk through any of these systems in detail.</p>
           </div>
           <div class="cta__actions">
@@ -567,7 +567,7 @@ export function renderAbout(profile: Profile, layout: Layout): string {
           <dl>
             <div><dt>Based in</dt><dd>${escapeHtml(p.location)}</dd></div>
             <div><dt>Work authorisation</dt><dd>UAE residence visa</dd></div>
-            <div><dt>Looking for</dt><dd>AI engineering roles. ${escapeHtml(p.availability)}.</dd></div>
+            <div><dt>Looking for</dt><dd>Applied AI, AI implementation and AI and data platform roles. ${escapeHtml(p.availability)}.</dd></div>
             <div><dt>Education</dt><dd>${escapeHtml(edu.degree)}, ${escapeHtml(edu.institutions.join(" and "))}, ${edu.period.start.slice(0, 4)} to ${edu.period.end.slice(0, 4)}</dd></div>
             <div><dt>Spoken languages</dt><dd>${escapeHtml((p.languages ?? []).join(", "))}</dd></div>
           </dl>
