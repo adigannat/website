@@ -39,7 +39,6 @@ export type Profile = {
 		about: string[];
 		languages?: string[];
 		contact: {
-			phone?: string;
 			email?: string;
 			linkedin?: string;
 			github?: string;
@@ -600,11 +599,6 @@ ${cta(profile)}`;
 
 export function renderContact(profile: Profile, layout: Layout): string {
 	const c = profile.profile.contact;
-	const phone = c.phone ?? "";
-	const phoneDisplay = phone.replace(
-		/^\+971(\d{2})(\d{3})(\d{4})$/,
-		"+971 $1 $2 $3",
-	);
 	const linkedinShort = (c.linkedin ?? "").replace(/^https?:\/\/(www\.)?/, "");
 	const body = `      <div class="container page-head">
         <h1>Get in touch</h1>
@@ -632,11 +626,6 @@ export function renderContact(profile: Profile, layout: Layout): string {
 							: ""
 					}
           <li class="channel">
-            <p class="channel__label">Phone</p>
-            <p class="channel__value"><a href="tel:${escapeHtml(phone)}">${escapeHtml(phoneDisplay)}</a></p>
-            <span></span>
-          </li>
-          <li class="channel">
             <p class="channel__label">Résumé</p>
             <p class="channel__value">One page, PDF</p>
             <a class="btn btn--outline" href="/resume.pdf" download="Aditya-Ganesh-Resume.pdf">${icons.download}Download résumé</a>
@@ -645,7 +634,7 @@ export function renderContact(profile: Profile, layout: Layout): string {
       </div>`;
 	return layout({
 		title: "Contact",
-		description: `Contact ${profile.profile.name}: email, LinkedIn, GitHub, phone and résumé.`,
+		description: `Contact ${profile.profile.name}: email, LinkedIn, GitHub and résumé.`,
 		canonicalPath: "/contact/",
 		currentNav: "/contact",
 		depth: 1,

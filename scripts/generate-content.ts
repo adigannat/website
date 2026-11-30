@@ -199,7 +199,7 @@ async function generateSearchIndex(
 		{
 			type: "page",
 			title: "Contact",
-			excerpt: "Email, LinkedIn, phone and résumé.",
+			excerpt: "Email, LinkedIn, GitHub and résumé.",
 			url: "/contact/",
 			tags: [],
 		},
