@@ -54,7 +54,7 @@
           <div><dt>Where</dt><dd>La Capitale Real Estate, Dubai</dd></div>
           <div><dt>When</dt><dd>2025</dd></div>
         </dl>
-        <dl class="stats"><div class="stat"><dt>Data loss on ingests of about 260,000 rows</dt><dd>&lt;1%</dd></div><div class="stat"><dt>Manual reporting, replaced by governed dashboards</dt><dd>−85%</dd></div><div class="stat"><dt>BI licence cost, using open-source Superset</dt><dd>$0</dd></div></dl>
+        <dl class="stats"><div class="stat"><dt>Rows reconciled to source on ingests of about 260,000; failures quarantined</dt><dd>&gt;99%</dd></div><div class="stat"><dt>Manual reporting, replaced by governed dashboards</dt><dd>−85%</dd></div><div class="stat"><dt>BI licence cost, using open-source Superset</dt><dd>$0</dd></div></dl>
       </div>
       <article class="case-body">
         <nav class="case-toc" aria-label="On this page" data-case-toc>
@@ -90,7 +90,7 @@
 <li>A white-label theme, Redis caching and Celery workers, and automated user onboarding through Superset's REST API with a nightly reconciliation job.</li>
 <li><a href="http://deck.gl">deck.gl</a> polygon and scatter maps for Dubai's districts, simplified with Mapshaper so they stay fast.</li>
 <li>Scheduled Iceberg maintenance and daily email alerts.</li>
-<li>An n8n agent that queries the Iceberg tables through Athena, so the WhatsApp assistant could answer from the same governed data.</li>
+<li>A design for an n8n agent to query the Iceberg tables through Athena, so the WhatsApp assistant could answer from the same governed data.</li>
 </ul>
 <h2 id="key-decisions">Key decisions</h2>
 <ul>
@@ -111,7 +111,7 @@
 </ul>
 <h2 id="results">Results</h2>
 <ul>
-<li>One validated source for sales and project data, with Great Expectations keeping data loss under 1% on ingests of about 260,000 rows.</li>
+<li>One validated source for sales and project data, with Great Expectations reconciling over 99% of rows to source files on ingests of about 260,000 rows and quarantining failing rows for review.</li>
 <li>Superset 5.0 dashboards with row-level security, <a href="http://deck.gl">deck.gl</a> and Mapbox maps and CRM embedding, versioned as YAML in GitHub Actions.</li>
 <li>About 85% less manual reporting, with weekly sales and lead-conversion reports for leadership.</li>
 <li>CRM lead packs and campaign trackers automated, cutting their preparation from over three hours to under ten minutes.</li>

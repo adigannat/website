@@ -5,14 +5,14 @@ profile:
   title: "AI Engineer"
   summary: >
     AI engineer shipping production systems end to end: Icarus, a multi-tenant platform with Real Estate
-    and Logistics packages, WhatsApp assistants and an AWS lakehouse, built by directing AI coding agents.
+    and Logistics packages, WhatsApp Cloud API chatbots and an AWS lakehouse, built by directing AI coding agents.
   location: "Dubai, UAE"
   visa_status: "UAE Residence"
   headline: "I design, build and run AI and data systems in production."
   lead: >
-    I design, build and run AI and data systems in production: Icarus, a multi-tenant platform for
-    real-estate brokerages and logistics firms, WhatsApp assistants grounded in a brokerage's own
-    listings, and an AWS lakehouse, usually as the only engineer.
+    I design, build and run AI and data systems in production, usually as the only engineer.
+    My work includes Icarus, a multi-tenant platform for real-estate brokerages and logistics firms,
+    as well as WhatsApp Cloud API chatbots and an AWS lakehouse.
   availability: "Open to roles in the UAE and abroad"
   # Shown under the hero's actions: where I am now and where I was before.
   roles:
@@ -46,7 +46,7 @@ profile:
       In most of my roles I have been the only engineer, or one of two. That taught me to build quickly,
       test deeply and think a decision through, backed by research, before committing to it.
     - >
-      At La Capitale Real Estate I built the company's lakehouse, governed dashboards and WhatsApp assistants.
+      At La Capitale Real Estate I built the company's lakehouse and governed dashboards, and shipped WhatsApp chatbots to production.
       In 2026 I co-founded Icarus and built a multi-tenant platform with industry packages for UAE brokerages
       and for logistics firms, by directing AI coding agents under strict rules and review.
   languages:
@@ -124,21 +124,21 @@ skills:
     [
       "Access control enforced in the database",
       "Retry-safe processing",
-      "AI grounded in the business's own data",
+      "Retrieval with PostgreSQL and pgvector",
       "SLOs, cost caps and runbooks",
       "Directing AI coding agents with review",
     ]
 
 principles:
   - title: "Isolation lives in the database"
-    text: "Tenant and agent boundaries are enforced by PostgreSQL row-level security and tested under the real runtime role, so an application bug cannot expose another customer's data."
+    text: "I enforce tenant isolation in Icarus with forced PostgreSQL row-level security and verify it under the non-owner runtime role."
     evidence: { label: "Tenant isolation in Icarus", href: "/case-studies/icarus-platform/#key-decisions" }
   - title: "Every write is safe to repeat"
-    text: "Idempotency keys, upserts and transactional outboxes mean a retry or a duplicate webhook never creates a duplicate record or a silent overwrite."
-    evidence: { label: "Duplicate-safe WhatsApp capture", href: "/case-studies/rag-whatsapp-assistant/#phase-1-capture-everything" }
-  - title: "AI answers from the business's own data"
-    text: "Retrieval over real records, reason codes on every answer, and one clarifying question instead of a guess."
-    evidence: { label: "Grounded replies", href: "/case-studies/rag-whatsapp-assistant/#phase-3-grounded-replies" }
+    text: "I make Icarus commands safe to retry with idempotency keys, version checks, a transactional outbox and a PGMQ job queue."
+    evidence: { label: "Retry-safe commands in Icarus", href: "/case-studies/icarus-platform/#key-decisions" }
+  - title: "People approve proposed AI changes"
+    text: "I built Icarus's OAuth-secured MCP server with per-user consent and scoped tools. A person must approve each proposed change."
+    evidence: { label: "Consent and approval in Icarus", href: "/case-studies/icarus-platform/#key-decisions" }
   - title: "Data is checked before anyone sees it"
     text: "Validation sits between ingestion and publishing, and smoke tests run after every load, so a bad file stops at the gate."
     evidence: { label: "Validated lakehouse", href: "/case-studies/aws-iceberg-lakehouse/#key-decisions" }
@@ -182,7 +182,7 @@ work_history:
       responsibilities grew. Sole engineer for the company's data and AI platform: an AWS Iceberg lakehouse, Superset dashboards
       embedded in the CRM, and WhatsApp chatbots in production.
     achievements:
-      - "Designed and deployed an Apache Iceberg lakehouse on AWS S3 with Glue Data Catalog and Athena; Great Expectations checks kept data loss under 1% on ~260k-row ingests."
+      - "Designed and deployed an Apache Iceberg lakehouse on AWS S3 with Glue Data Catalog and Athena; Great Expectations checks reconciled over 99% of rows to the source files on ~260k-row ingests and quarantined the rest for review."
       - "Built Apache Superset 5.0 dashboards with row-level security, deck.gl and Mapbox maps and CRM embedding, versioned as YAML in GitHub Actions, including weekly sales and lead-conversion reports."
       - "Shipped WhatsApp Cloud API chatbots to production (webhook and media workers, PostgreSQL with pgvector retrieval) with SLOs, cost caps and incident runbooks; saved about AED 25,000 in SaaS costs."
       - "Cut manual reporting by about 85% and automated CRM lead packs and campaign trackers, taking their preparation from over three hours to under ten minutes."
@@ -204,7 +204,7 @@ work_history:
     period: { start: "2022-11", end: "2023-03" }
     type: "Internship"
     achievements:
-      - "Managed SAP Ariba data for 20,000+ clients."
+      - "Managed SAP Ariba data for 20,000+ supplier records."
       - "Led four low-code automation projects, run with PRINCE2, that cut repetitive source-to-pay work by 48%."
 
   # From an earlier résumé; the current one omits this month-long internship.

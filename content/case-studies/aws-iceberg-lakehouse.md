@@ -13,14 +13,14 @@ ogTitle: "Real-estate lakehouse and governed BI"
 ogDescription: "Excel files to validated Iceberg tables on S3, queried through Athena and Superset with row-level security, embedded in the CRM."
 schemaType: "CreativeWork"
 results:
-  - value: "<1%"
-    label: "Data loss on ingests of about 260,000 rows"
+  - value: ">99%"
+    label: "Rows reconciled to source on ingests of about 260,000; failures quarantined"
   - value: "−85%"
     label: "Manual reporting, replaced by governed dashboards"
   - value: "$0"
     label: "BI licence cost, using open-source Superset"
 metrics:
-  - "<1% data loss on ~260k-row ingests"
+  - ">99% of rows reconciled to source, failures quarantined"
   - "Row-level security in Superset"
 stack:
   - "Python"
@@ -78,7 +78,7 @@ Sales and project data lived in Excel files, and leadership reports were put tog
 - A white-label theme, Redis caching and Celery workers, and automated user onboarding through Superset's REST API with a nightly reconciliation job.
 - deck.gl polygon and scatter maps for Dubai's districts, simplified with Mapshaper so they stay fast.
 - Scheduled Iceberg maintenance and daily email alerts.
-- An n8n agent that queries the Iceberg tables through Athena, so the WhatsApp assistant could answer from the same governed data.
+- A design for an n8n agent to query the Iceberg tables through Athena, so the WhatsApp assistant could answer from the same governed data.
 
 ## Key decisions
 
@@ -99,7 +99,7 @@ Sales and project data lived in Excel files, and leadership reports were put tog
 
 ## Results
 
-- One validated source for sales and project data, with Great Expectations keeping data loss under 1% on ingests of about 260,000 rows.
+- One validated source for sales and project data, with Great Expectations reconciling over 99% of rows to source files on ingests of about 260,000 rows and quarantining failing rows for review.
 - Superset 5.0 dashboards with row-level security, deck.gl and Mapbox maps and CRM embedding, versioned as YAML in GitHub Actions.
 - About 85% less manual reporting, with weekly sales and lead-conversion reports for leadership.
 - CRM lead packs and campaign trackers automated, cutting their preparation from over three hours to under ten minutes.

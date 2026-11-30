@@ -118,13 +118,13 @@ export function renderWalkthrough(
 export const walkthroughs: Record<string, Walkthrough> = {
 	whatsapp: {
 		caption:
-			"The production design at La Capitale. Capture runs independently of the assistant, so recording conversations never depends on the AI being available.",
+			"I designed this workflow at La Capitale so conversation capture could run independently of the assistant.",
 		diagram: {
 			id: "dg-whatsapp",
 			width: 720,
 			height: 432,
 			label:
-				"WhatsApp assistant architecture: a capture lane from WhatsApp through a FastAPI webhook, ingest and media workers into PostgreSQL and S3, and an assist lane from breakdown detection through listing retrieval and a model router to a drafted reply.",
+				"Design for the WhatsApp assistant, with a capture lane from WhatsApp through a FastAPI webhook, ingest and media workers into PostgreSQL and S3, and an assist lane from breakdown detection through listing retrieval and a model router to a drafted reply.",
 			lanes: [
 				{ x: 8, y: 8, w: 704, h: 214, label: "Capture" },
 				{ x: 8, y: 236, w: 704, h: 188, label: "Assist" },
@@ -338,31 +338,31 @@ export const walkthroughs: Record<string, Walkthrough> = {
 		steps: [
 			{
 				title: "A client messages an agent",
-				text: "Agents keep using WhatsApp on their own numbers. Coexistence mode with the Cloud API sends every message to the system as a webhook.",
+				text: "With Cloud API coexistence, agents would keep using WhatsApp on their own numbers and the system would receive messages as webhooks.",
 			},
 			{
 				title: "The webhook verifies and queues it",
-				text: "A FastAPI service checks the request's signature, puts the message on an SQS queue and acknowledges at once, so a slow step downstream never loses a message.",
+				text: "The FastAPI webhook would check the request's signature, put the message on an SQS queue and acknowledge it immediately, so slower steps could run separately.",
 			},
 			{
-				title: "Ingest stores it exactly once",
-				text: "Workers upsert each message keyed on WhatsApp's message ID and the agent's number, and remove it from the queue only after it is stored. Duplicate and out-of-order deliveries are harmless.",
+				title: "Ingest handles repeat deliveries",
+				text: "Workers would upsert by WhatsApp message ID and agent number, then acknowledge the queue item after storing the message. A repeat delivery would update the same row.",
 			},
 			{
 				title: "Media is saved with the conversation",
-				text: "Photos, PDFs and voice notes are downloaded by media ID with retries and refreshed links, checksummed and stored encrypted in S3.",
+				text: "Media workers would fetch photos, PDFs and voice notes by media ID, retry downloads, refresh expired links, record a checksum and store the files encrypted in S3.",
 			},
 			{
 				title: "The assistant notices a stall",
-				text: "It steps in when the agent types /assist, the client waits more than 20 minutes, a question repeats or the tone turns negative.",
+				text: "The assistant would step in when the agent typed /assist, the client waited more than 20 minutes, a question repeated or the tone turned negative.",
 			},
 			{
-				title: "Retrieval finds real listings",
-				text: "Filter by the client's requirements, broaden if too few match, re-rank the top 15 with pgvector and pass the best three with reason codes. No match means one clarifying question, never a guess.",
+				title: "Search for matching listings",
+				text: "The assistant would filter listings by the client's requirements, broaden the search if too few matched, re-rank the top 15 with pgvector and pass the best three to the model with reason codes. With no match, it would ask one clarifying question.",
 			},
 			{
 				title: "A small model drafts the reply",
-				text: "A low-cost model writes in the agent's style and escalates once only when retrieval is thin. The agent sends the draft; only scheduling is answered automatically, within each agent's budget.",
+				text: "A low-cost model would draft in the agent's style, with one escalation if too few listings matched. The agent would send the draft. Automatic replies would be limited to scheduling, within each agent's budget.",
 			},
 		],
 	},

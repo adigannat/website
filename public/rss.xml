@@ -18,7 +18,7 @@
       <link>https://adigannat.com/case-studies/rag-whatsapp-assistant/</link>
       <guid isPermaLink="true">https://adigannat.com/case-studies/rag-whatsapp-assistant/</guid>
       <pubDate>Fri, 10 Oct 2025 00:00:00 GMT</pubDate>
-      <description>I captured every agent conversation from WhatsApp, then gave agents an assistant that steps in when a conversation stalls and answers only from the brokerage&apos;s own listings and deals.</description>
+      <description>I shipped WhatsApp Cloud API chatbots to production at La Capitale with PostgreSQL and pgvector retrieval. I designed a wider workflow for capturing conversations and drafting replies from listings.</description>
     </item>
     <item>
       <title>Real-estate lakehouse and governed BI</title>
@@ -39,7 +39,7 @@
       <link>https://adigannat.com/case-studies/estee-lauder-automation/</link>
       <guid isPermaLink="true">https://adigannat.com/case-studies/estee-lauder-automation/</guid>
       <pubDate>Wed, 01 Mar 2023 00:00:00 GMT</pubDate>
-      <description>I managed SAP Ariba data for more than 20,000 clients and led four low-code automation projects, run with PRINCE2, that cut repetitive source-to-pay work by 48%.</description>
+      <description>I managed SAP Ariba data for more than 20,000 supplier records and led four low-code automation projects, run with PRINCE2, that cut repetitive source-to-pay work by 48%.</description>
     </item>
   </channel>
 </rss>
