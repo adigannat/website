@@ -297,7 +297,11 @@ kbd {
 	min-height: 4.25rem;
 	padding-block: var(--space-2);
 }
+/* min-height keeps the home link a full 44px tap target on phones. */
 .wordmark {
+	display: inline-flex;
+	align-items: center;
+	min-height: 2.75rem;
 	font-family: var(--font-serif);
 	font-size: 1.4375rem;
 	line-height: 1;
