@@ -1,56 +1,65 @@
 ---
-title: "Engagement Bot Rollout at GLEAC"
-date: "2025-02-15"
+title: "Client chatbot and AI rollout at GLEAC"
+date: "2025-03-01"
 slug: "gleac-chatbot"
-tags: ["automation", "chatbot", "enablement"]
-ogTitle: "GLEAC Chatbot - +91% interactions"
-ogDescription: "Cross-department chatbot rollout with measurable interaction uplift."
+order: 4
+featured: false
+company: "GLEAC, Dubai"
+role: "AI Workflow Architect & Strategist Intern"
+period: "Jan to Mar 2025"
+summary: "I deployed a GPT-powered client chatbot that increased client interactions by 91%, then rolled out AI tools and no-code automation across five departments and trained the people using them."
+tags: ["chatbot", "gpt", "automation", "training"]
+ogTitle: "Client chatbot and AI rollout at GLEAC"
+ogDescription: "A GPT-powered client chatbot that increased interactions by 91%, plus no-code automation and training across five departments."
 schemaType: "CreativeWork"
+results:
+  - value: "+91%"
+    label: "Client interactions after the chatbot"
+  - value: "−33%"
+    label: "Operational time waste"
+  - value: "+64%"
+    label: "AI tool adoption after hands-on workshops"
 metrics:
-  - "91% increase in client interactions"
-  - "33% reduction in time waste"
+  - "91% more client interactions"
+  - "33% less operational time waste"
+  - "64% higher AI tool adoption"
 stack:
-  - "Automation platform"
-  - "Analytics warehouse"
-  - "Change enablement"
+  - "GPT-powered chatbot"
+  - "No-code automation"
+  - "Workflow mapping"
+  - "Hands-on workshops"
 links:
   repo: ""
   demo: ""
 summarySocial:
-  linkedin: "Rolled out a chatbot at GLEAC driving a 91% interaction lift and 33% reduction in time waste."
-  twitter: "GLEAC chatbot rollout: +91% interactions, -33% time waste, full change enablement playbook."
+  linkedin: "At GLEAC I deployed a GPT-powered client chatbot (91% more client interactions) and rolled out no-code automation and training across five departments."
+  twitter: "A GPT-powered client chatbot at GLEAC: 91% more client interactions."
 ---
 
-## Context
+At GLEAC in Dubai I deployed a GPT-powered client chatbot, then took AI tools and automation into five departments and trained the people who would use them.
 
-GLEAC helps teams build soft skills using AI-guided coaching. Client support relied on email threads and spreadsheets, overwhelming the small operations team. Leadership needed a chatbot that extended the coaching experience and offloaded repetitive guidance.
+## The brief
 
-## Problem
+GLEAC wanted to respond to more clients, and to make AI part of everyday work rather than a side project. My role combined both: put a working AI system in front of clients, then change how the internal teams worked.
 
-- Support inquiries doubled in Q1 2025 without a matching increase in headcount.
-- Knowledge was scattered across Notion, Google Drive, and private Slack threads, making it hard to keep answers consistent.
-- Previous automation pilots failed due to insufficient training and lack of measurable feedback loops.
+## What I built
 
-## Approach
+- **A GPT-powered client chatbot.** It answers clients directly, so more of them get a response, and it increased client interactions by 91%.
+- **Workflow maps for five departments.** I mapped how work actually moved through Tech, QA, Sales, HR and Admin before changing anything.
+- **No-code automations on those maps.** Automating the repetitive steps cut manual steps by about 40% and reduced operational time waste by 33%.
+- **Direct local support.** I stayed close to each team while the new tools bedded in, rather than handing them over and leaving.
 
-1. **Workflow mapping** — Interviewed operations, QA, and customer success teams to map recurring intents and escalation paths. Documented service-level objectives and fallback policies.
-2. **Bot implementation** — Stitched together the existing chatbot platform with bespoke analytics. Added guardrails for high-risk responses and configured conversation logging with PII scrubbing.
-3. **Training and enablement** — Ran workshops, created video walkthroughs, and produced quick-start guides tailored to each department. Embedded a feedback widget to capture missing answers.
-4. **Measurement** — Streamed interaction events into the analytics warehouse. Built Superset dashboards for adoption, response accuracy, and escalation ratios. Set weekly reviews with leadership to iterate on content.
+## Adoption
+
+Tools only pay off when people use them. I ran hands-on workshops and staff upskilling across the company, which raised AI tool adoption by 64%.
 
 ## Results
 
-- 91 percent increase in client interactions handled by the bot within six weeks.
-- 33 percent reduction in time waste for customer success representatives, confirmed through time tracking.
-- 18 percent drop in escalations due to better routing logic and updated playbooks.
-- 96 percent training completion across departments, sustaining adoption after handover.
+- 91% more client interactions after the chatbot went live.
+- 33% less operational time waste, with about 40% fewer manual steps where workflows were automated.
+- 64% higher AI tool adoption after the workshops.
 
-## Stack
+## What carried over
 
-- SaaS chatbot platform integrated with custom webhook middleware.
-- Analytics warehouse (BigQuery) funneling interaction metrics to Superset dashboards.
-- Change enablement toolkit: Loom training, Slack nudges, and weekly office hours.
-
-## Links
-
-- Feedback loops and adoption dashboard samples are available on request.
+- **Map the work before automating it.** Every automation started from how a team really worked, which is why it removed steps instead of adding them.
+- **Adoption is part of the build.** The workshops moved results as much as the tools did, and training is now part of how I plan any rollout.

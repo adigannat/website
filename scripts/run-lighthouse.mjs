@@ -13,7 +13,14 @@ const PREVIEW_PORT = 4173;
 const PREVIEW_HOST = "127.0.0.1";
 const PREVIEW_ORIGIN = `http://${PREVIEW_HOST}:${PREVIEW_PORT}`;
 
-const ROUTES = ["/", "/projects/", "/case-studies/", "/contact/"];
+const ROUTES = [
+	"/",
+	"/case-studies/",
+	"/case-studies/icarus-platform/",
+	"/case-studies/rag-whatsapp-assistant/",
+	"/about/",
+	"/colophon/",
+];
 
 const BUDGETS = {
 	performance: 90,
@@ -23,25 +30,20 @@ const BUDGETS = {
 	pwa: 0,
 };
 
-const isWindows = process.platform === "win32";
-
+// Vite is started directly (no npm or shell wrapper) so stopping it really stops the server.
 console.log("[lighthouse] Starting Vite preview server…");
 const preview = spawn(
-	isWindows ? "npm.cmd" : "npm",
+	process.execPath,
 	[
-		"run",
+		"node_modules/vite/bin/vite.js",
 		"preview",
-		"--",
 		"--host",
 		PREVIEW_HOST,
 		"--port",
 		String(PREVIEW_PORT),
+		"--strictPort",
 	],
-	{
-		stdio: "inherit",
-		detached: false,
-		shell: isWindows,
-	},
+	{ stdio: "inherit" },
 );
 
 let previewExited = false;

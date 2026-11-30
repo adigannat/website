@@ -2,106 +2,90 @@
 	{
 		"type": "page",
 		"title": "Home",
-		"excerpt": "Applied ML Engineer building production RAG and AWS Iceberg platforms.",
+		"excerpt": "AI engineer shipping production systems end to end: Icarus, a multi-tenant platform with Real Estate and Logistics packages, WhatsApp assistants and an AWS lakehouse, built by directing AI coding agents.",
 		"url": "/",
 		"tags": []
 	},
 	{
 		"type": "page",
-		"title": "Projects",
-		"excerpt": "Technical projects and case studies showcasing production systems.",
-		"url": "/projects/",
+		"title": "Work",
+		"excerpt": "Case studies of systems I designed, built and ran.",
+		"url": "/case-studies/",
 		"tags": []
 	},
 	{
 		"type": "page",
 		"title": "About",
-		"excerpt": "Applied ML Engineer delivering production retrieval-augmented assistants and governed data platforms. Ship FastAPI + Postgres/pgvector systems, AWS Iceberg analytics stacks, and automation with measurable SLOs, GitHub Actions CI/CD, and cost guardrails.\n SLO definition, Cost governance, Edge/webhook design, Incident runbooks, Security and data validation",
+		"excerpt": "I am an AI engineer based in Dubai. The part of AI work I care most about happens after the demo: getting data in reliably, keeping access tight, and making every answer traceable to a real record.\n In most of my roles I have been the only engineer, or one of two. That taught me to build quickly, test deeply and think a decision through, backed by research, before committing to it.\n At La Capitale Real Estate I built the company's lakehouse, governed dashboards and WhatsApp assistants. In 2026 I co-founded Icarus and built a multi-tenant platform with industry packages for UAE brokerages and for logistics firms, by directing AI coding agents under strict rules and review.",
 		"url": "/about/",
 		"tags": []
 	},
 	{
 		"type": "page",
 		"title": "Contact",
-		"excerpt": "Get in touch to discuss ML projects, data platforms, or collaboration opportunities.",
+		"excerpt": "Email, LinkedIn, phone and résumé.",
 		"url": "/contact/",
 		"tags": []
 	},
 	{
-		"type": "page",
-		"title": "Blog",
-		"excerpt": "Technical articles on software engineering, ML systems, and architecture.",
-		"url": "/blog/",
-		"tags": []
-	},
-	{
-		"type": "project",
-		"title": "RAG Assistant for WhatsApp Support",
-		"excerpt": "FastAPI webhook with pgvector retrieval powering regulated WhatsApp support.",
-		"url": "/projects/#rag-whatsapp-assistant",
-		"tags": ["FastAPI", "pgvector", "SLOs"]
-	},
-	{
-		"type": "project",
-		"title": "AWS Iceberg Lakehouse with Embedded BI",
-		"excerpt": "Iceberg on S3 with Glue, Athena, Great Expectations, and Superset 5.0 embeds.",
-		"url": "/projects/#aws-iceberg-lakehouse",
-		"tags": ["Iceberg", "Great Expectations", "Superset"]
-	},
-	{
-		"type": "project",
-		"title": "GLEAC Client Interaction Chatbot",
-		"excerpt": "Automation rollout delivering a 91% lift in interactions and measurable adoption.",
-		"url": "/projects/#gleac-chatbot-impact",
-		"tags": ["Automation", "Enablement", "Analytics"]
-	},
-	{
-		"type": "project",
-		"title": "SAP Ariba Workflow Automations",
-		"excerpt": "Process mining and scripted automations delivering 48% less repetitive work.",
-		"url": "/projects/#estee-lauder-ariba-automation",
-		"tags": ["RPA", "SAP Ariba", "Automation"]
+		"type": "case-study",
+		"title": "Icarus: a multi-tenant platform for real estate and logistics",
+		"excerpt": "I co-founded Icarus and led its engineering: a multi-tenant operations platform with industry packages for UAE real-estate brokerages and for campaign-fulfilment logistics, with the first working platform built in under six months by directing AI coding agents under written rules and review.",
+		"url": "/case-studies/icarus-platform/",
+		"tags": [
+			"typescript",
+			"postgresql",
+			"multi-tenant",
+			"industry packages",
+			"ai agents"
+		]
 	},
 	{
 		"type": "case-study",
-		"title": "RAG Assistant - Production WhatsApp Chatbot",
-		"excerpt": "Context",
+		"title": "WhatsApp assistant for real-estate agents",
+		"excerpt": "I captured every agent conversation from WhatsApp, then gave agents an assistant that steps in when a conversation stalls and answers only from the brokerage's own listings and deals.",
 		"url": "/case-studies/rag-whatsapp-assistant/",
-		"tags": ["fastapi", "pgvector", "whatsapp", "slo"]
+		"tags": [
+			"whatsapp",
+			"rag",
+			"pgvector",
+			"aws"
+		]
 	},
 	{
 		"type": "case-study",
-		"title": "AWS Iceberg Lakehouse with Embedded BI",
-		"excerpt": "Context",
+		"title": "Real-estate lakehouse and governed BI",
+		"excerpt": "I turned a brokerage's Excel files into one validated source of truth on AWS, with dashboards that show each person only their own data, embedded in the CRM.",
 		"url": "/case-studies/aws-iceberg-lakehouse/",
-		"tags": ["iceberg", "glue", "athena", "superset", "governance"]
+		"tags": [
+			"iceberg",
+			"athena",
+			"superset",
+			"data quality"
+		]
 	},
 	{
 		"type": "case-study",
-		"title": "Engagement Bot Rollout at GLEAC",
-		"excerpt": "Context",
+		"title": "Client chatbot and AI rollout at GLEAC",
+		"excerpt": "I deployed a GPT-powered client chatbot that increased client interactions by 91%, then rolled out AI tools and no-code automation across five departments and trained the people using them.",
 		"url": "/case-studies/gleac-chatbot/",
-		"tags": ["automation", "chatbot", "enablement"]
+		"tags": [
+			"chatbot",
+			"gpt",
+			"automation",
+			"training"
+		]
 	},
 	{
 		"type": "case-study",
-		"title": "SAP Ariba Workflow Automations",
-		"excerpt": "Context",
+		"title": "SAP Ariba automations at Estée Lauder",
+		"excerpt": "I managed SAP Ariba data for more than 20,000 clients and led four low-code automation projects, run with PRINCE2, that cut repetitive source-to-pay work by 48%.",
 		"url": "/case-studies/estee-lauder-automation/",
-		"tags": ["automation", "sap", "process-mining"]
-	},
-	{
-		"type": "blog",
-		"title": "Building Scalable RAG Systems: Lessons from Production",
-		"excerpt": "Five critical lessons learned from deploying retrieval-augmented generation systems in regulated environments with strict SLO requirements.",
-		"url": "/blog/building-scalable-rag-systems/",
-		"tags": ["RAG", "FastAPI", "Production", "Architecture"]
-	},
-	{
-		"type": "blog",
-		"title": "Data Quality Gates with Great Expectations: A Practical Guide",
-		"excerpt": "How to implement automated data validation in production pipelines using Great Expectations, with real examples from Iceberg ingestion workflows.",
-		"url": "/blog/data-quality-great-expectations/",
-		"tags": ["Data Quality", "Great Expectations", "Python", "Testing"]
+		"tags": [
+			"sap ariba",
+			"automation",
+			"rpa",
+			"prince2"
+		]
 	}
 ]

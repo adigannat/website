@@ -1,35 +1,45 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Aditya Ganesh's Blog</title>
-    <link>https://adigannat.com/blog/</link>
-    <description>Technical articles on software engineering, ML, and system design</description>
-    <language>en-us</language>
-    <lastBuildDate>Wed, 15 Oct 2025 00:00:00 GMT</lastBuildDate>
+    <title>Aditya Ganesh: case studies</title>
+    <link>https://adigannat.com/case-studies/</link>
+    <description>Case studies of AI and data systems by Aditya Ganesh</description>
+    <language>en</language>
     <atom:link href="https://adigannat.com/rss.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Building Scalable RAG Systems: Lessons from Production</title>
-      <link>https://adigannat.com/blog/building-scalable-rag-systems/</link>
-      <guid isPermaLink="true">https://adigannat.com/blog/building-scalable-rag-systems/</guid>
-      <pubDate>Wed, 15 Oct 2025 00:00:00 GMT</pubDate>
-      <author>adigannat@gmail.com (Aditya Ganesh)</author>
-      <description>Five critical lessons learned from deploying retrieval-augmented generation systems in regulated environments with strict SLO requirements.</description>
-      <category>RAG</category>
-      <category>FastAPI</category>
-      <category>Production</category>
-      <category>Architecture</category>
+      <title>Icarus: a multi-tenant platform for real estate and logistics</title>
+      <link>https://adigannat.com/case-studies/icarus-platform/</link>
+      <guid isPermaLink="true">https://adigannat.com/case-studies/icarus-platform/</guid>
+      <pubDate>Sat, 28 Nov 2026 00:00:00 GMT</pubDate>
+      <description>I co-founded Icarus and led its engineering: a multi-tenant operations platform with industry packages for UAE real-estate brokerages and for campaign-fulfilment logistics, with the first working platform built in under six months by directing AI coding agents under written rules and review.</description>
     </item>
     <item>
-      <title>Data Quality Gates with Great Expectations: A Practical Guide</title>
-      <link>https://adigannat.com/blog/data-quality-great-expectations/</link>
-      <guid isPermaLink="true">https://adigannat.com/blog/data-quality-great-expectations/</guid>
-      <pubDate>Sun, 28 Sep 2025 00:00:00 GMT</pubDate>
-      <author>adigannat@gmail.com (Aditya Ganesh)</author>
-      <description>How to implement automated data validation in production pipelines using Great Expectations, with real examples from Iceberg ingestion workflows.</description>
-      <category>Data Quality</category>
-      <category>Great Expectations</category>
-      <category>Python</category>
-      <category>Testing</category>
+      <title>WhatsApp assistant for real-estate agents</title>
+      <link>https://adigannat.com/case-studies/rag-whatsapp-assistant/</link>
+      <guid isPermaLink="true">https://adigannat.com/case-studies/rag-whatsapp-assistant/</guid>
+      <pubDate>Fri, 10 Oct 2025 00:00:00 GMT</pubDate>
+      <description>I captured every agent conversation from WhatsApp, then gave agents an assistant that steps in when a conversation stalls and answers only from the brokerage&apos;s own listings and deals.</description>
+    </item>
+    <item>
+      <title>Real-estate lakehouse and governed BI</title>
+      <link>https://adigannat.com/case-studies/aws-iceberg-lakehouse/</link>
+      <guid isPermaLink="true">https://adigannat.com/case-studies/aws-iceberg-lakehouse/</guid>
+      <pubDate>Sat, 13 Sep 2025 00:00:00 GMT</pubDate>
+      <description>I turned a brokerage&apos;s Excel files into one validated source of truth on AWS, with dashboards that show each person only their own data, embedded in the CRM.</description>
+    </item>
+    <item>
+      <title>Client chatbot and AI rollout at GLEAC</title>
+      <link>https://adigannat.com/case-studies/gleac-chatbot/</link>
+      <guid isPermaLink="true">https://adigannat.com/case-studies/gleac-chatbot/</guid>
+      <pubDate>Sat, 01 Mar 2025 00:00:00 GMT</pubDate>
+      <description>I deployed a GPT-powered client chatbot that increased client interactions by 91%, then rolled out AI tools and no-code automation across five departments and trained the people using them.</description>
+    </item>
+    <item>
+      <title>SAP Ariba automations at Estée Lauder</title>
+      <link>https://adigannat.com/case-studies/estee-lauder-automation/</link>
+      <guid isPermaLink="true">https://adigannat.com/case-studies/estee-lauder-automation/</guid>
+      <pubDate>Wed, 01 Mar 2023 00:00:00 GMT</pubDate>
+      <description>I managed SAP Ariba data for more than 20,000 clients and led four low-code automation projects, run with PRINCE2, that cut repetitive source-to-pay work by 48%.</description>
     </item>
   </channel>
 </rss>

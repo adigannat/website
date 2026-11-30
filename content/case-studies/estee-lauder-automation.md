@@ -1,56 +1,58 @@
 ---
-title: "SAP Ariba Workflow Automations"
+title: "SAP Ariba automations at Estée Lauder"
 date: "2023-03-01"
 slug: "estee-lauder-automation"
-tags: ["automation", "sap", "process-mining"]
-ogTitle: "SAP Ariba Automation - 48% less repetitive work"
-ogDescription: "Process mining and scripted automations for a 20k client dataset."
+order: 5
+featured: false
+company: "Estée Lauder, Kuala Lumpur"
+role: "Digital Transformation Management Intern"
+period: "Nov 2022 to Mar 2023"
+summary: "I managed SAP Ariba data for more than 20,000 clients and led four low-code automation projects, run with PRINCE2, that cut repetitive source-to-pay work by 48%."
+tags: ["sap ariba", "automation", "rpa", "prince2"]
+ogTitle: "SAP Ariba automations at Estée Lauder"
+ogDescription: "Four low-code automation projects that cut repetitive source-to-pay work by 48% on SAP Ariba data for 20,000+ clients."
 schemaType: "CreativeWork"
+results:
+  - value: "−48%"
+    label: "Repetitive source-to-pay work"
+  - value: "20,000+"
+    label: "Client records managed in SAP Ariba"
+  - value: "4"
+    label: "Automation projects, run with PRINCE2"
 metrics:
-  - "48% reduction in repetitive work"
-  - "20k+ client records automated"
+  - "48% less repetitive work"
+  - "20,000+ client records"
 stack:
   - "SAP Ariba"
-  - "RPA"
-  - "Automation scripts"
+  - "Low-code automation"
+  - "Robotic process automation"
+  - "PRINCE2"
 links:
   repo: ""
   demo: ""
 summarySocial:
-  linkedin: "Automated SAP Ariba workflows managing 20k+ clients with a 48% reduction in repetitive work."
-  twitter: "SAP Ariba automation: 48% less repetitive work across 20k+ client records, built with RPA + QA loops."
+  linkedin: "At Estée Lauder I led four low-code automation projects on SAP Ariba data for 20,000+ clients, cutting repetitive source-to-pay work by 48%."
+  twitter: "Four SAP Ariba automation projects at Estée Lauder: 48% less repetitive work."
 ---
 
-## Context
+As a digital transformation intern at Estée Lauder in Kuala Lumpur, I managed SAP Ariba data at scale and led four automation projects that took repetitive work off the team.
 
-EstAce Lauder manages procurement for more than 20,000 clients on SAP Ariba. The finance team spent entire sprints reconciling supplier data, updating spreadsheets, and chasing manual approvals. I joined as a digital transformation intern to accelerate these workflows.
+## The brief
 
-## Problem
+SAP Ariba runs source-to-pay: the purchasing and payment work between a company and the businesses it trades with. With more than 20,000 client records, much of the team's time went on repetitive steps that followed the same rules every time.
 
-- Four core processes (supplier onboarding, invoice validation, exception handling, reporting) consumed 70 percent of analyst capacity.
-- Manual edits introduced inconsistent data, requiring late-night corrections before quarterly closes.
-- Leadership demanded visibility into automation efficacy before approving further investment.
+## What I did
 
-## Approach
-
-1. **Process mining** — Collected Ariba event logs, mapped frequent paths, and quantified delays. Identified the top five friction points responsible for 62 percent of wasted hours.
-2. **Automation design** — Built RPA bots for onboarding and invoice validation using UiPath, with deterministic fallbacks to the analyst queue. Wrote custom Python scripts for bulk data reconciliation with checksum validation.
-3. **Quality loops** — Introduced QA checklists, version-controlled scripts, and automated regression runs on anonymized data before deployment.
-4. **Reporting** — Surfaced automation status in Power BI dashboards, showing cycle time, savings, and exceptions by team.
+- **Managed the data.** I kept SAP Ariba data accurate for more than 20,000 clients, the foundation any automation depends on.
+- **Led four low-code automation projects.** Each used low-code and robotic process automation tools rather than custom code.
+- **Ran them with PRINCE2.** Every project had a defined scope, stages and sign-off, which kept each one controlled and on track.
 
 ## Results
 
-- 48 percent reduction in repetitive work across four automation flows.
-- 20,000+ client records maintained with higher accuracy and fewer escalations.
-- Cycle time for invoice validation dropped from 3.5 days to 18 hours.
-- Finance leadership approved expansion to two additional processes backed by the savings data.
+- 48% less repetitive source-to-pay work across the four projects.
+- Clean, maintained SAP Ariba data for more than 20,000 clients.
 
-## Stack
+## What carried over
 
-- UiPath bots orchestrating SAP Ariba web flows.
-- Python scripts for reconciliation and QA checks.
-- Power BI dashboards for operations and leadership visibility.
-
-## Links
-
-- Automation playbooks and KPI dashboards available upon request.
+- **Data quality comes first.** Automation on top of messy records only makes mistakes faster.
+- **Structure keeps small projects honest.** Running even short automations as real projects, with scope and sign-off, carried into La Capitale, where I delivered with Agile and PRINCE2.

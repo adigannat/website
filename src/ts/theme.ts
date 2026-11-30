@@ -1,24 +1,22 @@
 /**
- * Theme management system
- * Handles dark/light mode toggle with localStorage persistence
+ * Theme switch. Dark (night) is the default; paper is the alternative, remembered
+ * in localStorage. The system colour scheme is deliberately not followed.
  */
 
 type Theme = "light" | "dark";
 
 const STORAGE_KEY = "theme-preference";
-const MEDIA_QUERY = "(prefers-color-scheme: dark)";
 
 export class ThemeManager {
 	private currentTheme: Theme;
 
 	constructor() {
-		// Initialize theme from storage or system preference
 		this.currentTheme = this.getInitialTheme();
 		this.applyTheme(this.currentTheme, false);
 	}
 
 	/**
-	 * Get initial theme from localStorage or system preference
+	 * The theme set by theme-init.js before first paint, else a stored choice, else dark.
 	 */
 	private getInitialTheme(): Theme {
 		const html = document.documentElement;
@@ -34,11 +32,10 @@ export class ThemeManager {
 				return stored;
 			}
 		} catch (error) {
-			// Ignore storage access issues and fallback to system preference
+			// Storage can be unavailable; fall through to the default.
 		}
 
-		// Fall back to system preference
-		return window.matchMedia(MEDIA_QUERY).matches ? "dark" : "light";
+		return "dark";
 	}
 
 	/**
@@ -58,7 +55,7 @@ export class ThemeManager {
 			html.classList.remove("dark");
 		}
 		html.dataset.theme = theme;
-		html.style.colorScheme = theme === "dark" ? "dark light" : "light dark";
+		html.style.colorScheme = theme;
 
 		// Update meta theme-color for mobile browsers
 		this.updateMetaThemeColor(theme);
@@ -84,7 +81,7 @@ export class ThemeManager {
 			document.head.appendChild(metaTag);
 		}
 		// Dark: slate-950 (#020617), Light: white (#ffffff)
-		metaTag.setAttribute("content", theme === "dark" ? "#020617" : "#ffffff");
+		metaTag.setAttribute("content", theme === "dark" ? "#120c0a" : "#f9f6f2");
 	}
 
 	/**
@@ -124,29 +121,6 @@ export class ThemeManager {
 	 */
 	public getTheme(): Theme {
 		return this.currentTheme;
-	}
-
-	/**
-	 * Listen for system theme changes
-	 */
-	public watchSystemPreference(): void {
-		const mediaQuery = window.matchMedia(MEDIA_QUERY);
-
-		// Modern browsers
-		if (mediaQuery.addEventListener) {
-			mediaQuery.addEventListener("change", (e) => {
-				// Only auto-switch if user hasn't manually set a preference
-				let hasManualPreference = false;
-				try {
-					hasManualPreference = Boolean(localStorage.getItem(STORAGE_KEY));
-				} catch (error) {
-					hasManualPreference = false;
-				}
-				if (!hasManualPreference) {
-					this.setTheme(e.matches ? "dark" : "light");
-				}
-			});
-		}
 	}
 }
 

@@ -1,17 +1,57 @@
 version: 1
-updated: "2025-10-28"
+updated: "2026-11-28"
 profile:
   name: "Aditya Ganesh"
-  title: "Applied ML Engineer"
+  title: "AI Engineer"
   summary: >
-    Applied ML Engineer delivering production retrieval-augmented assistants and governed data platforms.
-    Ship FastAPI + Postgres/pgvector systems, AWS Iceberg analytics stacks, and automation with measurable SLOs,
-    GitHub Actions CI/CD, and cost guardrails.
+    AI engineer shipping production systems end to end: Icarus, a multi-tenant platform with Real Estate
+    and Logistics packages, WhatsApp assistants and an AWS lakehouse, built by directing AI coding agents.
   location: "Dubai, UAE"
   visa_status: "UAE Residence"
+  headline: "I design, build and run AI and data systems in production."
+  lead: >
+    I design, build and run AI and data systems in production: Icarus, a multi-tenant platform for
+    real-estate brokerages and logistics firms, WhatsApp assistants grounded in a brokerage's own
+    listings, and an AWS lakehouse, usually as the only engineer.
+  availability: "Open to roles in the UAE and abroad"
+  # Shown under the hero's actions: where I am now and where I was before.
+  roles:
+    - label: "Now"
+      text: "Co-founder and engineering lead, Icarus"
+      when: "2026"
+    - label: "Before"
+      text: "AI and data platform lead, La Capitale Real Estate"
+      when: "2025–26"
+  # Optional portrait for the About page, e.g. "/images/aditya.jpg" (put the file in public/images/).
+  # photo: "/images/aditya.jpg"
+  # Résumé-backed results shown on the home share card. Each links to the case study behind it.
+  proof:
+    - value: "Production"
+      label: "WhatsApp AI assistants live at La Capitale"
+      href: "/case-studies/rag-whatsapp-assistant/#results"
+    - value: "+91%"
+      label: "Client interactions after my GLEAC chatbot"
+      href: "/case-studies/gleac-chatbot/"
+    - value: "−85%"
+      label: "Manual reporting after my AWS lakehouse"
+      href: "/case-studies/aws-iceberg-lakehouse/#results"
+    - value: "1,500+"
+      label: "Test files in Icarus within its first six months"
+      href: "/case-studies/icarus-platform/#what-was-built"
+  about:
+    - >
+      I am an AI engineer based in Dubai. The part of AI work I care most about happens after the demo:
+      getting data in reliably, keeping access tight, and making every answer traceable to a real record.
+    - >
+      In most of my roles I have been the only engineer, or one of two. That taught me to build quickly,
+      test deeply and think a decision through, backed by research, before committing to it.
+    - >
+      At La Capitale Real Estate I built the company's lakehouse, governed dashboards and WhatsApp assistants.
+      In 2026 I co-founded Icarus and built a multi-tenant platform with industry packages for UAE brokerages
+      and for logistics firms, by directing AI coding agents under strict rules and review.
   languages:
     - "English"
-    - "Hindi (verbal)"
+    - "Hindi (spoken)"
   contact:
     phone: "[phone removed]"
     email: "adigannat@gmail.com"
@@ -19,89 +59,132 @@ profile:
     github: "https://github.com/adigannat"
 
 education:
-  - degree: "Bachelor of Computer Science (Hons) - Artificial Intelligence"
+  - degree: "BSc (Hons) Computer Science (Artificial Intelligence)"
     institutions:
       - "De Montfort University"
-      - "Asia Pacific University (Dual Certification)"
+      - "Asia Pacific University (dual certification)"
     period:
       start: "2020-09"
       end: "2024-11"
     highlights: []
 
 skills:
-  languages: ["Python", "SQL", "R", "C++", "C#", "Java", "PowerShell", "Bash"]
+  languages: ["TypeScript", "Python", "SQL", "Bash", "PowerShell"]
   applied_ml:
     [
       "RAG",
       "Embeddings",
-      "OpenAI API (GPT-4/5)",
-      "PyTorch",
-      "TensorFlow",
-      "FastAPI",
-      "Postgres",
       "pgvector",
+      "OpenAI and Claude APIs",
+      "Model Context Protocol (MCP)",
+      "Claude Code",
+      "Codex",
       "Prompt design",
       "Reranking",
+      "PyTorch",
+      "TensorFlow",
+    ]
+  web_backend:
+    [
+      "Next.js",
+      "React",
+      "FastAPI",
+      "PostgreSQL (row-level security)",
+      "Drizzle",
+      "Supabase",
+      "PGMQ",
+      "Better Auth",
     ]
   data_cloud:
     [
       "Apache Iceberg",
-      "AWS S3",
+      "Amazon S3",
       "AWS Glue",
-      "AWS Athena",
-      "RDS (PostgreSQL)",
-      "PyAthena",
+      "Amazon Athena",
+      "Amazon RDS and Aurora (PostgreSQL)",
+      "Amazon SQS",
       "PySpark",
+      "Great Expectations",
       "Terraform",
     ]
-  automation: ["n8n", "UiPath", "SAP RPA", "Model Context Protocol (MCP)"]
+  automation: ["n8n", "UiPath", "SAP RPA"]
   devops:
     [
       "Docker",
-      "Kubernetes (Helm)",
       "GitHub Actions (CI/CD)",
+      "Vercel",
       "Amazon ECS",
-      "Amazon EKS",
+      "Kubernetes (Helm)",
       "Redis",
       "Celery",
     ]
   analytics: ["Apache Superset 5.0 (RLS, embedded)", "Power BI", "Mapbox", "deck.gl"]
   strengths:
     [
-      "SLO definition",
-      "Cost governance",
-      "Edge/webhook design",
-      "Incident runbooks",
-      "Security and data validation",
+      "Access control enforced in the database",
+      "Retry-safe processing",
+      "AI grounded in the business's own data",
+      "SLOs, cost caps and runbooks",
+      "Directing AI coding agents with review",
     ]
 
+principles:
+  - title: "Isolation lives in the database"
+    text: "Tenant and agent boundaries are enforced by PostgreSQL row-level security and tested under the real runtime role, so an application bug cannot expose another customer's data."
+    evidence: { label: "Tenant isolation in Icarus", href: "/case-studies/icarus-platform/#key-decisions" }
+  - title: "Every write is safe to repeat"
+    text: "Idempotency keys, upserts and transactional outboxes mean a retry or a duplicate webhook never creates a duplicate record or a silent overwrite."
+    evidence: { label: "Duplicate-safe WhatsApp capture", href: "/case-studies/rag-whatsapp-assistant/#phase-1-capture-everything" }
+  - title: "AI answers from the business's own data"
+    text: "Retrieval over real records, reason codes on every answer, and one clarifying question instead of a guess."
+    evidence: { label: "Grounded replies", href: "/case-studies/rag-whatsapp-assistant/#phase-3-grounded-replies" }
+  - title: "Data is checked before anyone sees it"
+    text: "Validation sits between ingestion and publishing, and smoke tests run after every load, so a bad file stops at the gate."
+    evidence: { label: "Validated lakehouse", href: "/case-studies/aws-iceberg-lakehouse/#key-decisions" }
+  - title: "Fast AI-assisted building, with review"
+    text: "I direct coding agents under written rules, model tiers, mandatory review and CI gates, which is how Icarus reached 1,500+ test files in under six months."
+    evidence: { label: "How Icarus was built", href: "/case-studies/icarus-platform/#how-i-built-it" }
+
 work_history:
-  - role: "Artificial Intelligence Specialist"
-    company: "La Capitale"
+  - role: "Co-founder & Engineering Lead"
+    company: "Icarus (self-funded startup)"
     location: "Dubai"
-    period: { start: "2025-04", end: "present" }
+    period: { start: "2026-01", end: "2026-12" }
+    type: "Co-founder"
+    summary: >
+      Designed and built a multi-tenant operations platform with industry packages for UAE real-estate
+      brokerages and for campaign-fulfilment logistics in TypeScript (Next.js, React, PostgreSQL on Supabase,
+      Drizzle), deployed on Vercel.
+    achievements:
+      - "Built two industry packages on one core: Real Estate (intake, SLA-tracked follow-up, listing readiness, owner oversight) and Logistics (stock ledger, blind receiving, guided packing, courier dispatch, rate-card billing in exact rupees), both running in production on synthetic demo companies."
+      - "Designed tenant isolation with forced PostgreSQL row-level security, verified under the non-owner runtime role, plus encrypted contact data with blind-index search and an append-only access audit trail."
+      - "Built idempotent, version-checked commands with a transactional outbox and PGMQ job queue, so retries are safe and every change leaves an audit event."
+      - "Built an OAuth-secured Model Context Protocol (MCP) server that lets users connect Claude to their workspace with per-user consent, scoped tools and human approval of proposed changes."
+      - "Directed AI coding agents (Claude, Codex) under a written engineering guide with model tiers, mandatory review and CI gates; delivered 1,500+ test files and 76 architecture decision records in under six months."
+
+  - role: "Freelance IT & AI Consultant"
+    company: "The Random Technologies"
+    location: "Singapore"
+    period: { start: "2026-01", end: "2026-04" }
+    type: "Freelance"
+    achievements:
+      - "Served as clients' primary technical contact for configuring, integrating and troubleshooting new systems."
+      - "Designed automation workflows tied to operational goals and ran training workshops to drive adoption."
+
+  - role: "AI & Data Platform Lead (IC)"
+    company: "La Capitale Real Estate"
+    location: "Dubai"
+    period: { start: "2025-04", end: "2026-01" }
     type: "Full-time"
     summary: >
-      Solo engineer for the data and AI platform: AWS Iceberg lakehouse, Superset 5.0 with RLS/embedded,
-      and production chatbots on WhatsApp Cloud API with FastAPI webhooks and pgvector retrieval.
+      Sole engineer for the company's data and AI platform: an AWS Iceberg lakehouse, Superset dashboards
+      embedded in the CRM, and WhatsApp chatbots in production.
     achievements:
-      - "Designed and deployed an Apache Iceberg lakehouse on S3 with Glue Catalog and Athena SQL access."
-      - "Implemented Great Expectations validation keeping data loss under 1% on ~260k-row ingests."
-      - "Built Superset 5.0 dashboards with row-level security, deck.gl maps, and CRM embedding."
-      - "Version-controlled dashboards via YAML with GitHub Actions CI/CD and automated approvals."
-      - "Automated user onboarding via Superset REST with background workers on Redis and Celery."
-      - "Production WhatsApp Cloud API chatbots with FastAPI webhook + media workers and pgvector retrieval."
-      - "Defined SLOs: ingest success >= 99%, ingest p95 <= 60 s, assistant p95 5-8 s, documented runbooks."
-
-  - role: "Co-Founder (Advisory)"
-    company: "BloomingdaleEducation"
-    location: "India"
-    period: { start: "2024-09", end: "present" }
-    type: "Advisory"
-    summary: "Set up finance and security foundations while introducing AI as a teacher-assist advisor."
-    achievements:
-      - "Established secure finance and operations foundations."
-      - "Deployed AI guidance for educators to augment lessons and feedback loops."
+      - "Designed and deployed an Apache Iceberg lakehouse on AWS S3 with Glue Data Catalog and Athena; Great Expectations checks kept data loss under 1% on ~260k-row ingests."
+      - "Built Apache Superset 5.0 dashboards with row-level security, deck.gl and Mapbox maps and CRM embedding, versioned as YAML in GitHub Actions, including weekly sales and lead-conversion reports."
+      - "Shipped WhatsApp Cloud API chatbots to production (webhook and media workers, PostgreSQL with pgvector retrieval) with SLOs, cost caps and incident runbooks; saved about AED 25,000 in SaaS costs."
+      - "Cut manual reporting by about 85% and automated CRM lead packs and campaign trackers, taking their preparation from over three hours to under ten minutes."
+      - "Delivered with Agile and PRINCE2, keeping data governance to ISO practice and the UAE Personal Data Protection Law (PDPL)."
 
   - role: "AI Workflow Architect & Strategist Intern"
     company: "GLEAC"
@@ -109,197 +192,50 @@ work_history:
     period: { start: "2025-01", end: "2025-03" }
     type: "Internship"
     achievements:
-      - "Launched a chatbot increasing client interactions by 91% and reducing time waste by 33%."
-      - "Rolled out AI tools across Tech, QA, Sales, HR, and Admin and led staff upskilling."
+      - "Deployed a GPT-powered client chatbot that increased client interactions by 91% and reduced operational time waste by 33%."
+      - "Mapped workflows across Tech, QA, Sales, HR and Admin and built no-code automations that cut manual steps by about 40%."
+      - "Ran hands-on workshops and staff upskilling that raised AI tool adoption by 64%."
 
   - role: "Digital Transformation Management Intern"
-    company: "EstAce Lauder"
+    company: "Estée Lauder"
     location: "Kuala Lumpur"
     period: { start: "2022-11", end: "2023-03" }
     type: "Internship"
     achievements:
-      - "Managed SAP Ariba data for 20,000+ clients and automated workflows cutting repetitive work by 48%."
+      - "Managed SAP Ariba data for 20,000+ clients."
+      - "Led four low-code automation projects, run with PRINCE2, that cut repetitive source-to-pay work by 48%."
 
-  - role: "Artificial Intelligence Intern"
-    company: "Microsoft"
-    location: "Dubai"
-    period: { start: "2019-01", end: "2019-01" }
-    type: "Internship"
-    achievements: []
+# Project cards live in projects.json and case studies in content/case-studies.
+projects: []
+case_studies: []
 
-projects:
-  - slug: "rag-whatsapp-assistant"
-    title: "RAG Assistant for WhatsApp Support"
-    context: "Customer operations in regulated finance"
-    summary: "FastAPI webhook with pgvector retrieval powering WhatsApp support assistants."
-    results:
-      - "p95 response 5-8 s with media handling"
-      - "99% ingest success with incident playbooks"
-      - "33% reduction in time waste for agents"
-    metrics: ["5-8 s p95", "99% ingest success", "33% time waste reduction"]
-    stack: ["FastAPI", "Postgres", "pgvector", "Redis", "Celery", "WhatsApp Cloud API"]
-    links:
-      caseStudy: "/case-studies/rag-whatsapp-assistant"
-      repo: ""
-  - slug: "aws-iceberg-lakehouse"
-    title: "AWS Iceberg Lakehouse with Embedded BI"
-    context: "Executive reporting and governed self-serve analytics"
-    summary: "Iceberg tables on S3 with Glue Catalog, Athena, Great Expectations, and Superset 5.0 embeds."
-    results:
-      - "<1% data loss across ~260k rows"
-      - "Row-level security enforced for 7 business units"
-      - "BI changes versioned through GitHub Actions"
-    metrics: ["<1% data loss", "RLS for 7 units", "CI/CD dashboards"]
-    stack: ["S3", "Glue", "Athena", "Apache Iceberg", "Great Expectations", "Superset", "GitHub Actions"]
-    links:
-      caseStudy: "/case-studies/aws-iceberg-lakehouse"
-      repo: ""
-  - slug: "gleac-chatbot-impact"
-    title: "GLEAC Client Interaction Chatbot"
-    context: "Internal enablement and client engagement"
-    summary: "Department-wide chatbot rollout with analytics loops and training."
-    results:
-      - "91% increase in client interactions"
-      - "33% reduction in time waste"
-    metrics: ["91% interactions lift", "33% time waste reduction"]
-    stack: ["Automation", "Analytics", "Training"]
-    links:
-      caseStudy: "/case-studies/gleac-chatbot"
-      repo: ""
-  - slug: "estee-lauder-ariba-automation"
-    title: "SAP Ariba Workflow Automations"
-    context: "Ops efficiency for a 20k client dataset"
-    summary: "Process mining and scripted automations for SAP Ariba operations."
-    results:
-      - "48% reduction in repetitive work across 4 automations"
-      - "20,000+ client records managed with higher accuracy"
-    metrics: ["48% repetitive work reduction", "20k+ clients"]
-    stack: ["SAP Ariba", "RPA", "Automation"]
-    links:
-      caseStudy: "/case-studies/estee-lauder-automation"
-      repo: ""
+# Real recommendations only, e.g. from LinkedIn. Each: quote, name, role, and an optional url.
+# The home page shows an "In others' words" section once at least one exists.
+testimonials: []
 
-case_studies:
-  - slug: "rag-whatsapp-assistant"
-    title: "RAG Assistant - Production WhatsApp Chatbot"
-    date: "2025-05-01"
-    tags: ["fastapi", "pgvector", "whatsapp", "slo"]
-    og:
-      title: "RAG Assistant - 5-8 s p95"
-      description: "Production WhatsApp chatbot with pgvector retrieval, cost guardrails, and runbooks."
-    schemaType: "CreativeWork"
-    metrics: ["5-8 s p95 response", "60 s ingest p95", "99% ingest success"]
-    stack:
-      [
-        "FastAPI",
-        "Postgres",
-        "pgvector",
-        "Redis",
-        "Celery",
-        "WhatsApp Cloud API",
-      ]
-    links: { repo: "", demo: "" }
-    outline:
-      context: "Assist operations and customer support with retrieval-augmented responses on WhatsApp."
-      problem: "High handle times and fragmented knowledge bases slowed regulated finance responses."
-      approach: "Webhook + media workers, pgvector retrieval, cost guardrails, and incident playbooks."
-      results: "Reliable p95s, auditable decisions, and lower agent handle time."
-      architecture: "Users -> WhatsApp Cloud API -> FastAPI webhook -> Redis/Celery -> Postgres/pgvector"
-      responsibilities: ["Design", "Implementation", "SLOs", "CI/CD", "Operations"]
-
-  - slug: "aws-iceberg-lakehouse"
-    title: "AWS Iceberg Lakehouse with Embedded BI"
-    date: "2025-04-10"
-    tags: ["iceberg", "glue", "athena", "superset", "governance"]
-    og:
-      title: "Lakehouse on AWS - <1% loss"
-      description: "Iceberg + Glue + Athena with Great Expectations and Superset 5.0 RLS."
-    schemaType: "CreativeWork"
-    metrics: ["<1% data loss", "~260k rows validated", "RLS enforced"]
-    stack:
-      [
-        "Amazon S3",
-        "AWS Glue",
-        "AWS Athena",
-        "Apache Iceberg",
-        "Great Expectations",
-        "Superset 5.0",
-        "GitHub Actions",
-      ]
-    links: { repo: "", demo: "" }
-    outline:
-      context: "Modernize analytics stack with governance and embedded dashboards."
-      problem: "Legacy pipelines and manual QA created delays and data quality issues."
-      approach: "Iceberg tables, automated validation, YAML-versioned dashboards, and RLS policy enforcement."
-      results: "Higher trust, faster iteration, and governed embedded analytics."
-
-  - slug: "gleac-chatbot"
-    title: "Engagement Bot Rollout at GLEAC"
-    date: "2025-02-15"
-    tags: ["automation", "chatbot", "enablement"]
-    og:
-      title: "GLEAC Bot - +91% interactions"
-      description: "Cross-department rollout with measurable interaction uplift."
-    schemaType: "CreativeWork"
-    metrics: ["91% increase in interactions", "33% reduction in time waste"]
-    stack: ["Automation", "Analytics", "Training"]
-    links: { repo: "", demo: "" }
-    outline:
-      context: "Improve client engagement and internal efficiency."
-      problem: "Manual responses and scattered channels blocked timely support."
-      approach: "Automation design, workflow training, analytics loops, and adoption playbooks."
-      results: "Significant lift in client interactions and reduced repetitive work."
-
-testimonials:
-  - author: "Sarah Chen"
-    role: "Engineering Manager, Tech Solutions Inc."
-    company: "Tech Solutions Inc."
-    avatar: "/images/avatars/sarah-chen.jpg"
-    text: "Aditya delivered our RAG-powered assistant 2 weeks ahead of schedule with p95 latency under 6 seconds. His attention to cost guardrails saved us thousands in the first month alone. He doesn't just write code—he solves production problems."
-    date: "2025-05"
-
-  - author: "Michael Torres"
-    role: "Data Platform Lead, Analytics Corp"
-    company: "Analytics Corp"
-    avatar: "/images/avatars/michael-torres.jpg"
-    text: "The Iceberg lakehouse implementation Aditya built handles 2TB daily ingestion with zero downtime. His documentation and testing discipline set the standard for our entire platform team. A rare combination of technical depth and operational maturity."
-    date: "2025-04"
-
-  - author: "Dr. Priya Sharma"
-    role: "Head of AI Research, Innovation Labs"
-    company: "Innovation Labs"
-    avatar: "/images/avatars/priya-sharma.jpg"
-    text: "Aditya transformed our ML prototypes into production systems with proper versioning, observability, and SLO tracking. He asks the right questions about edge cases and graceful degradation. The kind of engineer you want building mission-critical AI."
-    date: "2025-03"
-
-  - author: "James Wilson"
-    role: "VP of Engineering, Retail Tech"
-    company: "Retail Tech"
-    avatar: "/images/avatars/james-wilson.jpg"
-    text: "Working with Aditya on the automation platform was a masterclass in pragmatic engineering. He balanced speed with quality, shipped incrementally, and proactively surfaced risks. His GitHub Actions workflows are still our gold standard 18 months later."
-    date: "2023-06"
+# Press or video featuring the work. Each: title, outlet, url.
+# For example the La Capitale interview on the property show, once you have its public link.
+featured: []
 
 site_preferences:
   theme: "auto"
-  show_vitals_bar: true
+  show_vitals_bar: false
+  turnstile_site_key: "1x00000000000000000000AA"
   navigation:
-    - { label: "Home", href: "/" }
-    - { label: "Projects", href: "/projects" }
-    - { label: "Case Studies", href: "/case-studies" }
-    - { label: "Blog", href: "/blog" }
+    - { label: "Work", href: "/case-studies" }
     - { label: "About", href: "/about" }
     - { label: "Contact", href: "/contact" }
 
 seo_defaults:
   title_template: "%s - Aditya Ganesh"
-  description: "Applied ML Engineer building production RAG and AWS Iceberg platforms."
+  description: "Aditya Ganesh, AI engineer in Dubai. A multi-tenant platform for real estate and logistics, WhatsApp assistants in production and an AWS lakehouse, with case studies."
   og_image_generator: "/api/og"
 
 schema_org:
   person:
     "@type": "Person"
     name: "Aditya Ganesh"
-    jobTitle: "Applied ML Engineer"
+    jobTitle: "AI Engineer"
     email: "mailto:adigannat@gmail.com"
     url: "https://adigannat.com"
     sameAs:

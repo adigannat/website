@@ -1,10 +1,5 @@
-# Allow all crawlers
 User-agent: *
 Allow: /
-
-# Sitemap location
-Sitemap: https://adigannat.com/sitemap.xml
-
-# Disallow API endpoints from indexing
-User-agent: *
 Disallow: /api/
+
+Sitemap: https://adigannat.com/sitemap.xml

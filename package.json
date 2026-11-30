@@ -7,17 +7,18 @@
 		"dev": "npm run build:content && vite",
 		"dev:watch": "concurrently \"npm:watch:content\" \"vite\"",
 		"watch:content": "tsx scripts/generate-content.ts --watch",
-		"build": "npm run lint && npm run build:content && tsc --noEmit && vite build",
+		"build": "npm run lint && npm run check:contrast && npm run build:content && tsc --noEmit && vite build",
 		"build:content": "tsx scripts/generate-content.ts",
 		"lint": "biome check .",
 		"format": "biome format --write .",
 		"preview": "vite preview",
 		"test": "vitest run",
 		"test:watch": "vitest watch",
-		"test:functions": "vitest run functions --config vitest.config.functions.ts",
 		"test:a11y": "node scripts/run-a11y.mjs",
 		"test:lh": "npm run build && node scripts/run-lighthouse.mjs",
-		"typecheck": "tsc --noEmit"
+		"typecheck": "tsc --noEmit",
+		"check:contrast": "tsx scripts/check-contrast.ts",
+		"og": "node scripts/render-og.mjs"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "^1.9.4",

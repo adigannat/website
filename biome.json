@@ -8,6 +8,12 @@
 		"ignore": ["dist", "node_modules", ".lighthouseci"]
 	},
 	"files": {
-		"ignore": ["dist/**", "node_modules/**", ".lighthouseci/**"]
+		"ignore": [
+			"dist/**",
+			"node_modules/**",
+			".lighthouseci/**",
+			".claude/**",
+			"public/search-index.json"
+		]
 	}
 }
