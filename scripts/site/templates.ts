@@ -6,11 +6,10 @@ import {
 	copyButton,
 	figures,
 	recognition,
-	shot,
 } from "./blocks";
 import { renderWalkthrough, walkthroughs } from "./diagrams";
 import { escapeHtml, longDate } from "./html";
-import { CAPTURED, packagePair, renderPackages, shots } from "./packages";
+import { packagePair, renderPackages } from "./packages";
 
 export { escapeHtml };
 
@@ -395,7 +394,15 @@ export function renderHome(
 						)
 						.join("")}</dl>
         </div>
-        ${shot(shots.teamOverview.name, shots.teamOverview.alt, `Icarus, the platform I built, running its Real Estate package for a synthetic demo brokerage. Captured from the live product on ${CAPTURED}.`, { eager: true, sizes: "(min-width: 64rem) 75vw, 100vw" })}
+        <section class="hero__proof" aria-labelledby="proof-title">
+          <h2 class="hero__proof-title" id="proof-title">Results</h2>
+          <ul class="proof" role="list">${p.proof
+						.map(
+							(r) =>
+								`<li class="proof__item"><a class="proof__link" href="${escapeHtml(r.href)}"><span class="proof__value">${escapeHtml(r.value)}</span><span class="proof__label">${escapeHtml(r.label)}</span></a></li>`,
+						)
+						.join("")}</ul>
+        </section>
       </section>
       <section class="section container" aria-labelledby="work-title">
         <div class="section__head">

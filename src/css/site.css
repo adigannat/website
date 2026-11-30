@@ -451,17 +451,87 @@ kbd {
 }
 @media (min-width: 64rem) {
 	.hero {
-		grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+		grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
 		align-items: end;
 	}
-	/* The product sits inside the page margins, cropped to its busiest corner so the UI stays
-	   legible at this size. The crop never grows past the 1440px source. */
-	.hero > .shot .shot__frame {
-		aspect-ratio: 16 / 11;
+}
+/* Results beside the name: each figure links to the case study behind it. */
+.hero__proof-title {
+	font-family: var(--font-sans);
+	font-size: 0.9375rem;
+	font-weight: 500;
+	letter-spacing: 0;
+	line-height: 1.4;
+	color: var(--ink-3);
+}
+/* A subgrid sizes the figure column to the widest figure, so no figure runs into its label. */
+.proof {
+	display: grid;
+	grid-template-columns: max-content minmax(0, 1fr) auto;
+	margin-block-start: var(--space-3);
+	padding: 0;
+	list-style: none;
+	border-block-start: 1px solid var(--line);
+}
+.proof__item,
+.proof__link {
+	grid-column: 1 / -1;
+	display: grid;
+	grid-template-columns: subgrid;
+}
+.proof__link {
+	align-items: baseline;
+	gap: var(--space-4);
+	padding-block: var(--space-4);
+	border-block-end: 1px solid var(--line);
+	text-decoration: none;
+}
+.proof__link::after {
+	content: "→" / "";
+	color: var(--ink-3);
+	transition: transform var(--dur-2) var(--ease-out), color var(--dur-1) ease;
+}
+.proof__link:hover::after,
+.proof__link:focus-visible::after {
+	color: var(--brass-text);
+	transform: translateX(0.2em);
+}
+.proof__value {
+	font-family: var(--font-serif);
+	font-size: var(--step-3);
+	font-weight: 400;
+	line-height: 1;
+	letter-spacing: -0.015em;
+	font-variant-numeric: lining-nums tabular-nums;
+	color: var(--brass-text);
+	white-space: nowrap;
+}
+.proof__label {
+	font-size: 0.9375rem;
+	line-height: 1.45;
+	color: var(--ink-2);
+}
+.proof__link:hover .proof__label {
+	color: var(--ink);
+}
+@media (max-width: 30rem) {
+	.proof {
+		grid-template-columns: minmax(0, 1fr) auto;
 	}
-	.hero > .shot img {
-		width: min(150%, 1440px);
-		max-width: none;
+	.proof__link {
+		gap: var(--space-1) var(--space-4);
+	}
+	.proof__value {
+		grid-column: 1;
+	}
+	.proof__label {
+		grid-column: 1;
+		grid-row: 2;
+	}
+	.proof__link::after {
+		grid-column: 2;
+		grid-row: 1 / span 2;
+		align-self: center;
 	}
 }
 .hero__eyebrow {
@@ -2171,7 +2241,8 @@ html.dark .shot img {
 	}
 	.btn--go::after,
 	.go-link::after,
-	.earlier__go::after {
+	.earlier__go::after,
+	.proof__link::after {
 		transform: none !important;
 	}
 }
