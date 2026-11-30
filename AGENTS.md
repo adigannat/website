@@ -2,7 +2,7 @@
 
 How to work on this repository, for people and for AI coding agents. It is the source of
 [adigannat.com](https://adigannat.com): a static site built from `content/` by small TypeScript
-templates, with one stylesheet and a few kilobytes of script, served by Cloudflare Pages.
+templates, with one stylesheet and a few kilobytes of script, served by Cloudflare Workers.
 
 ## Content rules
 
@@ -54,4 +54,4 @@ overwritten on every build; edit their sources instead.
   It must pass before any push.
 - `npm run test:a11y` runs Pa11y on the key pages; `npm run test:lh` runs Lighthouse.
 - `npm run og` re-renders the share images after a title, headline or result changes.
-- Pushing to `main` runs CI (lint, build, Pa11y, Lighthouse) and deploys to Cloudflare Pages.
+- Pushing to `main` runs CI (lint, build, Pa11y, Lighthouse), and Cloudflare Workers Builds builds and deploys it.

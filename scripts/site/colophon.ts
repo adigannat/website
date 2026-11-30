@@ -144,7 +144,7 @@ export function renderColophon(stylesheet: string, layout: Layout): string {
 					],
 					[
 						"Strict by default",
-						"A Content Security Policy that blocks inline and third-party scripts, strict security headers and self-hosted fonts, served from Cloudflare Pages.",
+						"A Content Security Policy that blocks inline and third-party scripts, strict security headers and self-hosted fonts, served from Cloudflare.",
 					],
 					[
 						"Accessible and calm",

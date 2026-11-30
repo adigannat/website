@@ -28,7 +28,7 @@ Source for [adigannat.com](https://adigannat.com): case studies of the AI and da
 - `scripts/generate-content.ts` renders every page (including `404.html`) with `scripts/site/*.ts`, plus `sitemap.xml`, `rss.xml`, `robots.txt`, `search-index.json` and JSON-LD.
 - Vite bundles the pages with one small script entry (`src/ts/site.ts`, under 2 KB gzipped) and one stylesheet; the walkthrough and contents scripts load only on pages that use them.
 - `scripts/render-og.mjs` (`npm run og`) renders the 1200 by 630 share images in `public/og/` and the Apple touch icon from the site's own fonts and palette. Rerun it after changing a title, headline or result.
-- Cloudflare Pages serves `dist/` as a fully static site, with no Functions or bindings. `public/_headers` sets a strict Content Security Policy and security headers; `public/_redirects` keeps retired URLs working.
+- Cloudflare Workers serves `dist/` as static assets (`wrangler.toml`), with no Worker script or bindings; Workers Builds deploys every push to `main`. `public/_headers` sets a strict Content Security Policy and security headers; `public/_redirects` keeps retired URLs working.
 
 ## Local development
 

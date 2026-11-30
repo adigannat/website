@@ -1,4 +1,8 @@
-# Cloudflare Pages: a fully static site. No Functions, bindings or secrets are needed.
-name = "aditya-portfolio"
-compatibility_date = "2024-10-28"
-pages_build_output_dir = "dist"
+# Cloudflare Workers with static assets: a fully static site, no Worker script, bindings or secrets.
+# Workers Builds runs `npm run build` and then `npx wrangler deploy` on every push to main.
+name = "website"
+compatibility_date = "2025-10-01"
+
+[assets]
+directory = "./dist"
+not_found_handling = "404-page"
