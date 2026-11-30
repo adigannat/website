@@ -29,14 +29,14 @@ profile:
     - value: "Production"
       label: "WhatsApp AI assistants live at La Capitale"
       href: "/case-studies/rag-whatsapp-assistant/#results"
-    - value: "+91%"
-      label: "Client interactions after my GLEAC chatbot"
-      href: "/case-studies/gleac-chatbot/"
+    - value: "AED 25k"
+      label: "SaaS costs saved by my WhatsApp system at La Capitale"
+      href: "/case-studies/rag-whatsapp-assistant/#results"
     - value: "−85%"
       label: "Manual reporting after my AWS lakehouse"
       href: "/case-studies/aws-iceberg-lakehouse/#results"
-    - value: "1,500+"
-      label: "Test files in Icarus within its first six months"
+    - value: "777"
+      label: "Isolation probes across 276 Icarus tables, no violations"
       href: "/case-studies/icarus-platform/#what-was-built"
   about:
     - >
@@ -143,7 +143,7 @@ principles:
     text: "Validation sits between ingestion and publishing, and smoke tests run after every load, so a bad file stops at the gate."
     evidence: { label: "Validated lakehouse", href: "/case-studies/aws-iceberg-lakehouse/#key-decisions" }
   - title: "Fast AI-assisted building, with review"
-    text: "I direct coding agents under written rules, model tiers, mandatory review and CI gates, which is how Icarus reached 1,500+ test files in under six months."
+    text: "I direct coding agents under written rules, model tiers, mandatory review and CI gates, which is how Icarus reached 76 architecture decision records in under six months."
     evidence: { label: "How Icarus was built", href: "/case-studies/icarus-platform/#how-i-built-it" }
 
 work_history:
@@ -172,13 +172,14 @@ work_history:
       - "Served as clients' primary technical contact for configuring, integrating and troubleshooting new systems."
       - "Designed automation workflows tied to operational goals and ran training workshops to drive adoption."
 
-  - role: "AI & Data Platform Lead (IC)"
+  - role: "AI Specialist, then AI & Data Platform Lead (IC)"
     company: "La Capitale Real Estate"
     location: "Dubai"
     period: { start: "2025-04", end: "2026-01" }
     type: "Full-time"
     summary: >
-      Sole engineer for the company's data and AI platform: an AWS Iceberg lakehouse, Superset dashboards
+      Joined as Artificial Intelligence Specialist and was promoted to AI & Data Platform Lead as my
+      responsibilities grew. Sole engineer for the company's data and AI platform: an AWS Iceberg lakehouse, Superset dashboards
       embedded in the CRM, and WhatsApp chatbots in production.
     achievements:
       - "Designed and deployed an Apache Iceberg lakehouse on AWS S3 with Glue Data Catalog and Athena; Great Expectations checks kept data loss under 1% on ~260k-row ingests."
@@ -206,7 +207,7 @@ work_history:
       - "Managed SAP Ariba data for 20,000+ clients."
       - "Led four low-code automation projects, run with PRINCE2, that cut repetitive source-to-pay work by 48%."
 
-  # From the earlier résumé (docs/Aditya Ganesh - Applied ML Engineer - Resume.pdf, removed in v0.5).
+  # From an earlier résumé; the current one omits this month-long internship.
   - role: "Artificial Intelligence Intern"
     company: "Microsoft"
     location: "Dubai"
@@ -214,10 +215,6 @@ work_history:
     type: "Internship"
     achievements:
       - "Supported cloud and big-data AI projects, assisting in early-stage prototype testing."
-
-# Project cards live in projects.json and case studies in content/case-studies.
-projects: []
-case_studies: []
 
 # Real recommendations only, e.g. from LinkedIn. Each: quote, name, role, and an optional url.
 # The home page shows an "In others' words" section once at least one exists.
@@ -229,8 +226,6 @@ featured: []
 
 site_preferences:
   theme: "auto"
-  show_vitals_bar: false
-  turnstile_site_key: "1x00000000000000000000AA"
   navigation:
     - { label: "Work", href: "/case-studies" }
     - { label: "About", href: "/about" }
@@ -239,7 +234,6 @@ site_preferences:
 seo_defaults:
   title_template: "%s - Aditya Ganesh"
   description: "Aditya Ganesh, AI engineer in Dubai. A multi-tenant platform for real estate and logistics, WhatsApp assistants in production and an AWS lakehouse, with case studies."
-  og_image_generator: "/api/og"
 
 schema_org:
   person:

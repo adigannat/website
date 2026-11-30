@@ -15,13 +15,13 @@ schemaType: "CreativeWork"
 results:
   - value: "2"
     label: "Industry packages on one core: Real Estate and Logistics"
-  - value: "1,500+"
-    label: "Test files, including end-to-end Playwright suites"
+  - value: "777"
+    label: "Isolation probes across 276 tenant tables, with no violations"
   - value: "< 6 months"
     label: "From first commit to a working multi-tenant platform"
 metrics:
   - "2 industry packages"
-  - "1,500+ test files"
+  - "777 isolation probes across 276 tenant tables, no violations"
   - "76 architecture decision records"
 stack:
   - "TypeScript"
