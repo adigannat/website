@@ -1,7 +1,8 @@
-import { dirname, resolve } from "node:path";
+import { execSync } from "node:child_process";
+import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import fg from "fast-glob";
-import { defineConfig } from "vite";
+import { type Plugin, defineConfig } from "vite";
 
 const projectRoot = fileURLToPath(new URL(".", import.meta.url));
 const pagesDir = resolve(projectRoot, "src/pages");
@@ -23,8 +24,36 @@ const htmlEntries = fg
 		return entries;
 	}, {});
 
+/** The commit this build came from: Workers Builds sets WORKERS_CI_COMMIT_SHA, local builds ask git. */
+function buildCommit(): string {
+	const fromCi = process.env.WORKERS_CI_COMMIT_SHA ?? process.env.GITHUB_SHA;
+	if (fromCi) return fromCi;
+	try {
+		return execSync("git rev-parse HEAD", {
+			stdio: ["ignore", "pipe", "ignore"],
+		})
+			.toString()
+			.trim();
+	} catch {
+		return "";
+	}
+}
+
+/** Fills the footer's build marker with a link to the commit, or removes it when git is unavailable. */
+function buildStamp(repo: string): Plugin {
+	const sha = buildCommit();
+	const stamp = /^[0-9a-f]{7,40}$/.test(sha)
+		? `, built from <a href="${repo}/commit/${sha}"><code>${sha.slice(0, 7)}</code></a>`
+		: "";
+	return {
+		name: "build-stamp",
+		transformIndexHtml: (html) => html.replaceAll("<!--build-commit-->", stamp),
+	};
+}
+
 export default defineConfig({
 	root: pagesDir,
+	plugins: [buildStamp("https://github.com/adigannat/website")],
 	publicDir: resolve(projectRoot, "public"),
 	server: {
 		host: true,

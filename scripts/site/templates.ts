@@ -35,6 +35,8 @@ export type Profile = {
 		proof: Array<{ value: string; label: string; href: string }>;
 		/** Optional portrait under public/, shown on the About page once supplied. */
 		photo?: string;
+		/** Public repository for this site, linked from the footer and colophon. */
+		source?: string;
 		about: string[];
 		languages?: string[];
 		contact: {
@@ -126,6 +128,8 @@ const icons = {
 	sun: '<svg data-theme-icon-sun viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
 	moon: '<svg data-theme-icon-moon class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>',
 	mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6 8.5-6"/></svg>',
+	github:
+		'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5a10.5 10.5 0 0 0-3.32 20.46c.53.1.72-.23.72-.5v-1.8c-2.92.63-3.54-1.4-3.54-1.4-.48-1.22-1.17-1.54-1.17-1.54-.95-.65.07-.64.07-.64 1.06.07 1.61 1.08 1.61 1.08.94 1.6 2.46 1.14 3.06.87.1-.68.37-1.14.66-1.4-2.33-.27-4.78-1.17-4.78-5.18 0-1.15.41-2.08 1.08-2.82-.1-.27-.47-1.34.1-2.79 0 0 .89-.28 2.9 1.08a10 10 0 0 1 5.27 0c2-1.36 2.89-1.08 2.89-1.08.58 1.45.21 2.52.1 2.79.68.74 1.08 1.67 1.08 2.82 0 4.02-2.45 4.9-4.79 5.17.38.32.71.96.71 1.94v2.87c0 .28.19.61.73.5A10.5 10.5 0 0 0 12 1.5Z"/></svg>',
 	download:
 		'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>',
 };
@@ -150,6 +154,8 @@ export function createLayout(profile: Profile) {
 	const baseUrl = profile.schema_org.person.url ?? "https://adigannat.com";
 	const nav = profile.site_preferences.navigation;
 	const email = profile.profile.contact.email ?? "";
+	const github = profile.profile.contact.github ?? "";
+	const source = profile.profile.source ?? "";
 	const year = new Date().getFullYear();
 
 	return function layout(options: LayoutOptions): string {
@@ -215,6 +221,7 @@ ${options.headExtra ? `    ${options.headExtra}\n` : ""}    ${scripts}
         <nav class="site-nav" aria-label="Primary"><ul>${navHtml}</ul></nav>
         <div class="header-actions">
           <a class="header-link" href="/resume.pdf" download="Aditya-Ganesh-Resume.pdf">Résumé</a>
+          ${github ? `<a class="icon-btn" href="${escapeHtml(github)}" aria-label="GitHub profile">${icons.github}</a>` : ""}
           <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch to light mode" aria-pressed="true">${icons.sun}${icons.moon}</button>
         </div>
       </div>
@@ -231,10 +238,11 @@ ${options.body}
         <ul class="site-footer__links">
           <li><a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a>${copyButton(email, "email address")}</li>
           ${profile.profile.contact.linkedin ? `<li><a href="${escapeHtml(profile.profile.contact.linkedin)}">LinkedIn</a></li>` : ""}
+          ${github ? `<li><a href="${escapeHtml(github)}">GitHub</a></li>` : ""}
           <li><a href="/resume.pdf" download="Aditya-Ganesh-Resume.pdf">Résumé</a></li>
           <li><a href="/colophon/">How this site is built</a></li>
         </ul>
-        <p class="site-footer__copy">&copy; ${year} ${escapeHtml(profile.profile.name)}. Designed and built by me. Updated <time datetime="${escapeHtml(profile.updated)}">${longDate(profile.updated)}</time>.</p>
+        <p class="site-footer__copy">&copy; ${year} ${escapeHtml(profile.profile.name)}. Designed and built by me. Updated <time datetime="${escapeHtml(profile.updated)}">${longDate(profile.updated)}</time>.${source ? ` <a href="${escapeHtml(source)}">Source on GitHub</a>${buildCommitMarker}.` : ""}</p>
       </div>
       <p class="sr-only" role="status" data-copy-status></p>
     </footer>
@@ -245,6 +253,23 @@ ${options.body}
 }
 
 export type Layout = ReturnType<typeof createLayout>;
+
+/** Replaced at Vite build time with the commit the site was built from (see vite.config.ts). */
+export const buildCommitMarker = "<!--build-commit-->";
+
+/** Reading time at about 230 words a minute, counted from the rendered case study. */
+export function readingMinutes(study: CaseStudy): number {
+	const words = study.html
+		.replace(/<[^>]+>/g, " ")
+		.split(/\s+/)
+		.filter(Boolean).length;
+	return Math.max(1, Math.round(words / 230));
+}
+
+/** A visible "read more" cue, so a reader can see an entry opens without hovering. */
+function goLink(study: CaseStudy): string {
+	return `<a class="go-link" href="/case-studies/${study.meta.slug}/">Read the case study<span class="sr-only">: ${escapeHtml(study.meta.title)}</span></a>`;
+}
 
 function stats(results: CaseMeta["results"]): string {
 	return `<dl class="stats">${results
@@ -318,7 +343,11 @@ function timeline(profile: Profile, withPoints: boolean): string {
 				withPoints && job.summary
 					? `<p class="timeline__org">${escapeHtml(job.summary.trim())}</p>`
 					: "";
-			return `<li class="timeline__item"><p class="timeline__when">${monthYear(job.period.start)} to ${monthYear(job.period.end)}</p><div><p class="timeline__role">${escapeHtml(job.role)}</p><p class="timeline__org">${escapeHtml(job.company)}, ${escapeHtml(job.location)}</p>${summary}${points}</div></li>`;
+			const when =
+				job.period.start === job.period.end
+					? monthYear(job.period.start)
+					: `${monthYear(job.period.start)} to ${monthYear(job.period.end)}`;
+			return `<li class="timeline__item"><p class="timeline__when">${when}</p><div><p class="timeline__role">${escapeHtml(job.role)}</p><p class="timeline__org">${escapeHtml(job.company)}, ${escapeHtml(job.location)}</p>${summary}${points}</div></li>`;
 		})
 		.join("")}</ol>`;
 }
@@ -329,7 +358,7 @@ function workRow(study: CaseStudy, media: string): string {
           <div class="work__text"><p class="work__meta"><span>${escapeHtml(m.company)}</span><span>${escapeHtml(m.period)}</span></p>
             <h3 class="work__title" id="work-${m.slug}"><a href="/case-studies/${m.slug}/">${escapeHtml(m.title)}</a></h3>
             <p class="work__summary">${escapeHtml(m.summary)}</p>
-            <p class="work__more"><a class="text-link" href="/case-studies/${m.slug}/">Read the case study</a></p></div>
+            <p class="work__more"><a class="btn btn--outline btn--go" href="/case-studies/${m.slug}/">Read the case study<span class="sr-only">: ${escapeHtml(m.title)}</span></a><span class="work__read">${readingMinutes(study)} min read</span></p></div>
           <div class="work__side">${stats(m.results)}${inlineList(m.stack.slice(0, 7))}</div>
           <div class="work__media">${media}</div>
         </article>`;
@@ -381,7 +410,7 @@ export function renderHome(
           <ul class="earlier__list">${earlier
 						.map(
 							(s) =>
-								`<li class="earlier__item"><p class="earlier__figure"><span class="earlier__value">${escapeHtml(s.meta.results[0].value)}</span><span class="earlier__label">${escapeHtml(s.meta.results[0].label)}</span></p><h4 class="earlier__name"><a href="/case-studies/${s.meta.slug}/">${escapeHtml(s.meta.title)}</a></h4><p class="earlier__summary">${escapeHtml(s.meta.summary)}</p></li>`,
+								`<li class="earlier__item"><p class="earlier__figure"><span class="earlier__value">${escapeHtml(s.meta.results[0].value)}</span><span class="earlier__label">${escapeHtml(s.meta.results[0].label)}</span></p><h4 class="earlier__name"><a href="/case-studies/${s.meta.slug}/">${escapeHtml(s.meta.title)}</a></h4><p class="earlier__summary">${escapeHtml(s.meta.summary)}</p><p class="earlier__go" aria-hidden="true">Read the case study</p></li>`,
 						)
 						.join("")}</ul>
         </div>
@@ -425,6 +454,7 @@ export function renderWorkIndex(
               <h2 class="index__title"><a href="/case-studies/${s.meta.slug}/">${escapeHtml(s.meta.title)}</a></h2>
               <p class="index__summary">${escapeHtml(s.meta.summary)}</p>
               ${figures(s.meta.results)}
+              <p class="index__go">${goLink(s)}<span class="index__read">${readingMinutes(s)} min read</span></p>
             </div>
             <p class="index__role">${escapeHtml(s.meta.role)}<br />${escapeHtml(s.meta.company)}</p>
           </li>`,
@@ -585,6 +615,15 @@ export function renderContact(profile: Profile, layout: Layout): string {
             <p class="channel__value"><a href="${escapeHtml(c.linkedin ?? "")}">${escapeHtml(linkedinShort)}</a></p>
             <a class="btn btn--outline" href="${escapeHtml(c.linkedin ?? "")}">Open profile</a>
           </li>
+          ${
+						c.github
+							? `<li class="channel">
+            <p class="channel__label">GitHub</p>
+            <p class="channel__value"><a href="${escapeHtml(c.github)}">${escapeHtml(c.github.replace(/^https?:\/\//, ""))}</a></p>
+            <a class="btn btn--outline" href="${escapeHtml(c.github)}">${icons.github}Open GitHub</a>
+          </li>`
+							: ""
+					}
           <li class="channel">
             <p class="channel__label">Phone</p>
             <p class="channel__value"><a href="tel:${escapeHtml(phone)}">${escapeHtml(phoneDisplay)}</a></p>
@@ -599,7 +638,7 @@ export function renderContact(profile: Profile, layout: Layout): string {
       </div>`;
 	return layout({
 		title: "Contact",
-		description: `Contact ${profile.profile.name}: email, LinkedIn, phone and résumé.`,
+		description: `Contact ${profile.profile.name}: email, LinkedIn, GitHub, phone and résumé.`,
 		canonicalPath: "/contact/",
 		currentNav: "/contact",
 		depth: 1,

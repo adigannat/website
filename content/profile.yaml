@@ -57,6 +57,8 @@ profile:
     email: "adigannat@gmail.com"
     linkedin: "https://www.linkedin.com/in/adityaganesh-ai"
     github: "https://github.com/adigannat"
+  # This site's own repository, linked from the footer with the commit each build came from.
+  source: "https://github.com/adigannat/website"
 
 education:
   - degree: "BSc (Hons) Computer Science (Artificial Intelligence)"
@@ -204,6 +206,15 @@ work_history:
     achievements:
       - "Managed SAP Ariba data for 20,000+ clients."
       - "Led four low-code automation projects, run with PRINCE2, that cut repetitive source-to-pay work by 48%."
+
+  # From the earlier résumé (docs/Aditya Ganesh - Applied ML Engineer - Resume.pdf, removed in v0.5).
+  - role: "Artificial Intelligence Intern"
+    company: "Microsoft"
+    location: "Dubai"
+    period: { start: "2019-01", end: "2019-01" }
+    type: "Internship"
+    achievements:
+      - "Supported cloud and big-data AI projects, assisting in early-stage prototype testing."
 
 # Project cards live in projects.json and case studies in content/case-studies.
 projects: []

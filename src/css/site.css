@@ -450,19 +450,10 @@ kbd {
 		grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
 		align-items: end;
 	}
-	/* The product runs off the right edge, cropped to its busiest corner so the UI stays legible.
-	   The crop never grows past the 1440px source, so standard screens never enlarge it. */
-	.hero > .shot {
-		margin-inline-end: calc(
-			(100vw - min(100vw - 2 * var(--gutter), var(--max))) /
-			-2
-		);
-	}
+	/* The product sits inside the page margins, cropped to its busiest corner so the UI stays
+	   legible at this size. The crop never grows past the 1440px source. */
 	.hero > .shot .shot__frame {
 		aspect-ratio: 16 / 11;
-		border-inline-end: 0;
-		border-start-end-radius: 0;
-		border-end-end-radius: 0;
 	}
 	.hero > .shot img {
 		width: min(150%, 1440px);
@@ -481,8 +472,9 @@ kbd {
 	margin-inline: 0.6rem;
 	color: var(--line-strong);
 }
-/* On a phone the two facts stack, so no line ever starts with a stray divider. */
-@media (max-width: 40rem) {
+/* Where the hero column is too narrow for both facts on one line, they stack, so no line ever
+   starts with a stray divider. */
+@media (max-width: 40rem), (min-width: 64rem) and (max-width: 80rem) {
 	.hero__eyebrow {
 		flex-direction: column;
 	}
@@ -654,7 +646,59 @@ html.dark .shot img {
 	max-width: 36rem;
 }
 .work__more {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-3) var(--space-5);
 	margin-block-start: var(--space-5);
+}
+.work__read,
+.index__read {
+	font-size: var(--step--1);
+	color: var(--ink-3);
+}
+
+/* "Read the case study" cues are always visible, with an arrow that says the entry opens a page.
+   The arrow nudges on hover and focus; reduced motion keeps it still. */
+.btn--go::after,
+.go-link::after,
+.earlier__go::after {
+	content: "→" / "";
+	display: inline-block;
+	margin-inline-start: 0.45em;
+	transition: transform var(--dur-2) var(--ease-out);
+}
+.btn--go:hover::after,
+.btn--go:focus-visible::after,
+.go-link:hover::after,
+.go-link:focus-visible::after,
+.earlier__item:hover .earlier__go::after,
+.earlier__item:focus-within .earlier__go::after {
+	transform: translateX(0.2em);
+}
+.go-link,
+.earlier__go {
+	color: var(--ink);
+	font-weight: 500;
+	font-size: 0.9375rem;
+	text-decoration: underline;
+	text-decoration-color: color-mix(in oklch, var(--brass) 70%, transparent);
+	text-underline-offset: 0.3em;
+}
+.go-link:hover,
+.earlier__item:hover .earlier__go {
+	color: var(--brass-text);
+	text-decoration-color: currentColor;
+}
+.earlier__go {
+	margin-block-start: var(--space-2);
+}
+.index__go {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: var(--space-2) var(--space-5);
+	margin-block-start: var(--space-4);
 }
 
 /* Results as a ledger: the figure in Newsreader, its meaning beside it, rows ruled in hairline.
@@ -1955,14 +1999,17 @@ html.dark .shot img {
 }
 .scale {
 	display: grid;
+	grid-template-columns: max-content max-content minmax(0, 1fr);
+	column-gap: var(--space-5);
 	margin-block-start: var(--space-7);
 	padding: 0;
 	list-style: none;
 }
+/* A subgrid sizes the sample column to the largest step, so no sample runs into its name. */
 .scale__row {
+	grid-column: 1 / -1;
 	display: grid;
-	grid-template-columns: minmax(0, 6rem) minmax(0, 6rem) minmax(0, 1fr);
-	gap: var(--space-4);
+	grid-template-columns: subgrid;
 	align-items: baseline;
 	padding-block: var(--space-2);
 	border-block-start: 1px solid var(--line);
@@ -2117,6 +2164,11 @@ html.dark .shot img {
 		transition-duration: 0.01ms !important;
 		animation-duration: 0.01ms !important;
 		scroll-behavior: auto !important;
+	}
+	.btn--go::after,
+	.go-link::after,
+	.earlier__go::after {
+		transform: none !important;
 	}
 }
 @media (forced-colors: active) {
