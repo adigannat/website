@@ -653,7 +653,7 @@ export function renderContact(profile: Profile, layout: Layout): string {
 	});
 }
 
-/** Cloudflare serves this for any path that does not exist (not_found_handling in wrangler.toml). */
+/** Cloudflare Pages serves this for any path that does not exist. */
 export function renderNotFound(studies: CaseStudy[], layout: Layout): string {
 	const featured = studies.filter((s) => s.meta.featured);
 	const body = `      <div class="container page-head not-found">
